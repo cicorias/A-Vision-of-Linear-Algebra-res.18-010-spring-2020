@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Lecture Notes on MIT OpenCourseWare</title>
+    <link>/resources/lecture-notes/</link>
+    <description>Recent content in Lecture Notes on MIT OpenCourseWare</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="/resources/lecture-notes/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Elimination and Factorization A = CR</title>
+      <link>/resources/mitres_18_010_f24_slides02_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_f24_slides02_pdf/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RES.18-010 (S20) &#34;A 2020 Vision of Linear Algebra&#34; Part 6 Slides</title>
+      <link>/resources/mitres_18_010_s20_slides_part6_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_s20_slides_part6_pdf/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RES.18-010 (S20) &#34;A 2020 Vision of Linear Algebra&#34; Slides</title>
+      <link>/resources/mitres_18_010_s20_slides_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_s20_slides_pdf/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RES.18-010 (S20) ZoomNotes for Linear Algebra</title>
+      <link>/resources/mitres_18_010_s20_zoomnotes_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_s20_zoomnotes_pdf/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RES.18.010 S20 &#34;A Vision of Linear Algebra&#34; 2023 Slides</title>
+      <link>/resources/mitres_18_010_s20_slides_2023_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_s20_slides_2023_pdf/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RES.18.010 S2020 &#34;A 2020 Vision of Linear Algebra&#34; Part 6 Slides</title>
+      <link>/resources/mitres_18_010s21_la_part6/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010s21_la_part6/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>The Four Fundamental Subspaces and Least Squares</title>
+      <link>/resources/mitres_18_010_f24_slides01_pdf/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/mitres_18_010_f24_slides01_pdf/data.json</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

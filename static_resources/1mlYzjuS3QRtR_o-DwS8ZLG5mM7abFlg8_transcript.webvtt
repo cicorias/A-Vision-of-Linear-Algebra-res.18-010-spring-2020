@@ -1,0 +1,1575 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.976 align:middle line:90%
+
+
+00:00:00.976 --> 00:00:02.440 align:middle line:90%
+[SQUEAKING]
+
+00:00:02.440 --> 00:00:04.392 align:middle line:90%
+[RUSTLING]
+
+00:00:04.392 --> 00:00:06.832 align:middle line:90%
+[CLICKING]
+
+00:00:06.832 --> 00:00:12.020 align:middle line:90%
+
+
+00:00:12.020 --> 00:00:13.970 align:middle line:84%
+GILBERT STRANG:
+OK, this is a talk
+
+00:00:13.970 --> 00:00:17.600 align:middle line:84%
+about one topic in the
+linear algebra book
+
+00:00:17.600 --> 00:00:20.070 align:middle line:90%
+that people have appreciated.
+
+00:00:20.070 --> 00:00:24.630 align:middle line:84%
+And that's the four
+fundamental subspaces.
+
+00:00:24.630 --> 00:00:30.690 align:middle line:84%
+So in doing it, we'll understand
+better what a subspace is.
+
+00:00:30.690 --> 00:00:34.380 align:middle line:84%
+And these four are
+associated with a matrix.
+
+00:00:34.380 --> 00:00:36.060 align:middle line:90%
+So we start with a matrix.
+
+00:00:36.060 --> 00:00:40.560 align:middle line:84%
+And I want to describe its
+column space and its row space.
+
+00:00:40.560 --> 00:00:43.560 align:middle line:90%
+Those may be not new to you.
+
+00:00:43.560 --> 00:00:48.150 align:middle line:84%
+The null spaces of the
+matrix and its transpose,
+
+00:00:48.150 --> 00:00:52.910 align:middle line:84%
+that superscript, t, means
+that the transpose exchanges
+
+00:00:52.910 --> 00:00:55.830 align:middle line:84%
+the rows, makes
+them the columns,
+
+00:00:55.830 --> 00:00:57.570 align:middle line:90%
+and the columns become the rows.
+
+00:00:57.570 --> 00:00:59.400 align:middle line:90%
+So that's a transpose.
+
+00:00:59.400 --> 00:01:01.420 align:middle line:90%
+So we have two matrices.
+
+00:01:01.420 --> 00:01:04.450 align:middle line:84%
+They each have a column
+space and a row space,
+
+00:01:04.450 --> 00:01:11.760 align:middle line:84%
+so four fundamental subspaces,
+and then this great first fact
+
+00:01:11.760 --> 00:01:15.810 align:middle line:84%
+about linear algebra, about the
+row rank equaling the column
+
+00:01:15.810 --> 00:01:16.510 align:middle line:90%
+rank.
+
+00:01:16.510 --> 00:01:18.940 align:middle line:90%
+So a matrix just has one rank.
+
+00:01:18.940 --> 00:01:22.860 align:middle line:84%
+Well, let's go,
+just to say where
+
+00:01:22.860 --> 00:01:27.630 align:middle line:90%
+these topics apply the most.
+
+00:01:27.630 --> 00:01:34.740 align:middle line:84%
+For square matrices, where you
+have maybe 12 equations and 12
+
+00:01:34.740 --> 00:01:40.110 align:middle line:84%
+unknowns, m and n,
+and the row count
+
+00:01:40.110 --> 00:01:42.220 align:middle line:84%
+and the column
+count are the same,
+
+00:01:42.220 --> 00:01:45.430 align:middle line:84%
+those are normal in
+physics and engineering.
+
+00:01:45.430 --> 00:01:48.990 align:middle line:84%
+You're trying to find the
+stress on a structure.
+
+00:01:48.990 --> 00:01:52.990 align:middle line:84%
+There, you have a square matrix
+that's usually invertible.
+
+00:01:52.990 --> 00:01:56.530 align:middle line:84%
+Well, the four fundamental
+subspaces are still there,
+
+00:01:56.530 --> 00:02:00.380 align:middle line:84%
+but two of them are
+empty, the null spaces.
+
+00:02:00.380 --> 00:02:02.560 align:middle line:84%
+I'm thinking of this
+matrix as invertible,
+
+00:02:02.560 --> 00:02:05.710 align:middle line:84%
+so the null space is
+only the 0 vector.
+
+00:02:05.710 --> 00:02:07.540 align:middle line:90%
+And same for the transpose.
+
+00:02:07.540 --> 00:02:16.230 align:middle line:84%
+So solving Ax equal b is
+a separate and fundamental
+
+00:02:16.230 --> 00:02:17.280 align:middle line:90%
+problem.
+
+00:02:17.280 --> 00:02:24.900 align:middle line:84%
+Here are more statistics, like
+regression, like least squares,
+
+00:02:24.900 --> 00:02:26.970 align:middle line:90%
+and data science now.
+
+00:02:26.970 --> 00:02:28.390 align:middle line:90%
+So many applications.
+
+00:02:28.390 --> 00:02:33.870 align:middle line:84%
+So I thought data science is
+so big that it would be worth
+
+00:02:33.870 --> 00:02:37.230 align:middle line:84%
+focusing again on
+this case, where
+
+00:02:37.230 --> 00:02:40.110 align:middle line:90%
+is A is a rectangular matrix.
+
+00:02:40.110 --> 00:02:43.680 align:middle line:84%
+A rectangular matrix couldn't
+have an inverse on both sides
+
+00:02:43.680 --> 00:02:49.490 align:middle line:84%
+because on one side, you put m
+by m, and on the other side, m
+
+00:02:49.490 --> 00:02:49.990 align:middle line:90%
+by n.
+
+00:02:49.990 --> 00:02:52.020 align:middle line:90%
+It can't be the same.
+
+00:02:52.020 --> 00:02:56.160 align:middle line:84%
+But there is something
+called the pseudoinverse.
+
+00:02:56.160 --> 00:03:00.010 align:middle line:84%
+That's a little advanced, but
+you'll see what it's about.
+
+00:03:00.010 --> 00:03:03.260 align:middle line:84%
+So we're in the
+data science world.
+
+00:03:03.260 --> 00:03:07.000 align:middle line:84%
+Oh, and I thought I'd show
+a picture, the big picture,
+
+00:03:07.000 --> 00:03:10.370 align:middle line:90%
+of linear algebra before.
+
+00:03:10.370 --> 00:03:13.880 align:middle line:84%
+And then you'll see it again
+when you know more about it.
+
+00:03:13.880 --> 00:03:18.350 align:middle line:84%
+But this is the picture that
+we're aiming to understand.
+
+00:03:18.350 --> 00:03:23.230 align:middle line:84%
+The column space is
+up on the top right
+
+00:03:23.230 --> 00:03:26.950 align:middle line:84%
+and the row space
+is on the top left.
+
+00:03:26.950 --> 00:03:32.000 align:middle line:84%
+And again, for an invertible
+matrix, that's the whole space.
+
+00:03:32.000 --> 00:03:33.740 align:middle line:90%
+That's the whole space.
+
+00:03:33.740 --> 00:03:39.800 align:middle line:84%
+But for data science
+matrices, we have null spaces.
+
+00:03:39.800 --> 00:03:46.840 align:middle line:84%
+And those are the two with
+a capital N, for null space.
+
+00:03:46.840 --> 00:03:49.120 align:middle line:90%
+And you'll see what those are.
+
+00:03:49.120 --> 00:03:51.650 align:middle line:84%
+So that they
+complete the picture.
+
+00:03:51.650 --> 00:03:58.420 align:middle line:84%
+So this is just a lovely picture
+of the subspaces associated
+
+00:03:58.420 --> 00:04:02.820 align:middle line:84%
+with a matrix A. OK, so
+you'll see this again
+
+00:04:02.820 --> 00:04:08.010 align:middle line:84%
+when we've gone into
+each of the four.
+
+00:04:08.010 --> 00:04:12.010 align:middle line:84%
+So here's the first, the
+column space of a matrix.
+
+00:04:12.010 --> 00:04:14.350 align:middle line:90%
+So I have to take an example.
+
+00:04:14.350 --> 00:04:19.360 align:middle line:84%
+So there's a matrix that has
+two rows and three columns.
+
+00:04:19.360 --> 00:04:24.210 align:middle line:84%
+And we'll find the four
+subspaces for that matrix.
+
+00:04:24.210 --> 00:04:25.000 align:middle line:90%
+OK.
+
+00:04:25.000 --> 00:04:27.100 align:middle line:84%
+So in the first one
+is the column space.
+
+00:04:27.100 --> 00:04:28.690 align:middle line:84%
+So what does the
+column space mean?
+
+00:04:28.690 --> 00:04:31.270 align:middle line:90%
+
+
+00:04:31.270 --> 00:04:34.380 align:middle line:84%
+So the columns are
+column vectors, 1,4,
+
+00:04:34.380 --> 00:04:36.990 align:middle line:84%
+that's a vector in
+two-dimensional space.
+
+00:04:36.990 --> 00:04:39.100 align:middle line:90%
+2, 5 is a different vector.
+
+00:04:39.100 --> 00:04:43.000 align:middle line:84%
+3, 6 is another vector, all
+in two-dimensional space.
+
+00:04:43.000 --> 00:04:47.100 align:middle line:84%
+And we take their
+combinations, all combinations,
+
+00:04:47.100 --> 00:04:52.170 align:middle line:84%
+of v1 times the first column,
+v2 times the second, v3 times
+
+00:04:52.170 --> 00:04:52.750 align:middle line:90%
+the third.
+
+00:04:52.750 --> 00:04:55.840 align:middle line:84%
+That's a fundamental
+operation of linear algebra,
+
+00:04:55.840 --> 00:04:58.540 align:middle line:84%
+multiplying a
+matrix by a vector.
+
+00:04:58.540 --> 00:05:02.100 align:middle line:84%
+And notice that I
+don't do it, the dot
+
+00:05:02.100 --> 00:05:04.890 align:middle line:90%
+product, the standard way.
+
+00:05:04.890 --> 00:05:07.930 align:middle line:84%
+I do it the linear
+combination way,
+
+00:05:07.930 --> 00:05:12.540 align:middle line:84%
+writing this, keeping
+vectors in the picture,
+
+00:05:12.540 --> 00:05:15.400 align:middle line:90%
+a combination of that.
+
+00:05:15.400 --> 00:05:19.950 align:middle line:84%
+And we want to find, if
+I allow v1 and v2 and v3
+
+00:05:19.950 --> 00:05:24.760 align:middle line:84%
+to be any numbers, all
+numbers, for all v1, v2,
+
+00:05:24.760 --> 00:05:31.920 align:middle line:84%
+v3 each choice gives us
+a point, and each which
+
+00:05:31.920 --> 00:05:35.760 align:middle line:84%
+is in two dimensional space
+here, because these are vectors,
+
+00:05:35.760 --> 00:05:37.870 align:middle line:90%
+or have two components.
+
+00:05:37.870 --> 00:05:41.370 align:middle line:84%
+And if we take all
+combinations, all the
+
+00:05:41.370 --> 00:05:45.100 align:middle line:84%
+vs possible, that
+will fill up a plane.
+
+00:05:45.100 --> 00:05:49.230 align:middle line:84%
+And in this case,
+there's only the xy--
+
+00:05:49.230 --> 00:05:51.580 align:middle line:84%
+All the vectors are
+in the xy plane.
+
+00:05:51.580 --> 00:05:55.920 align:middle line:84%
+And those combinations will
+just fill the plane because 1,
+
+00:05:55.920 --> 00:05:59.920 align:middle line:84%
+4 is in an independent
+direction from 2,5.
+
+00:05:59.920 --> 00:06:05.400 align:middle line:84%
+Actually, just the combinations
+of 1,4 and 2,5 will fill
+
+00:06:05.400 --> 00:06:06.570 align:middle line:90%
+the plane.
+
+00:06:06.570 --> 00:06:08.350 align:middle line:90%
+You've got to see that.
+
+00:06:08.350 --> 00:06:11.350 align:middle line:84%
+You've got to picture
+that in your mind.
+
+00:06:11.350 --> 00:06:13.900 align:middle line:90%
+The vector 1,4 points somewhere.
+
+00:06:13.900 --> 00:06:16.570 align:middle line:84%
+The vector 2,5 points
+somewhere else.
+
+00:06:16.570 --> 00:06:20.610 align:middle line:84%
+And the combinations
+of those two
+
+00:06:20.610 --> 00:06:25.090 align:middle line:84%
+give all the vectors in between
+and all the negative vectors
+
+00:06:25.090 --> 00:06:28.240 align:middle line:84%
+because the vs could
+be negative numbers.
+
+00:06:28.240 --> 00:06:33.370 align:middle line:84%
+So the first two already
+fill the whole xy plane.
+
+00:06:33.370 --> 00:06:37.650 align:middle line:84%
+And so that's the column
+space for this matrix,
+
+00:06:37.650 --> 00:06:39.010 align:middle line:90%
+is the whole plane.
+
+00:06:39.010 --> 00:06:41.920 align:middle line:90%
+So that's an extreme case.
+
+00:06:41.920 --> 00:06:45.510 align:middle line:90%
+We got the whole xy plane.
+
+00:06:45.510 --> 00:06:49.230 align:middle line:84%
+And as it says at the
+bottom, the first two columns
+
+00:06:49.230 --> 00:06:52.410 align:middle line:84%
+are already in
+different directions.
+
+00:06:52.410 --> 00:06:55.020 align:middle line:84%
+Their combinations would
+produce the whole plane just
+
+00:06:55.020 --> 00:06:56.140 align:middle line:90%
+with the first two.
+
+00:06:56.140 --> 00:06:58.570 align:middle line:90%
+And the third is a little extra.
+
+00:06:58.570 --> 00:07:02.690 align:middle line:90%
+OK, good for the column space?
+
+00:07:02.690 --> 00:07:08.360 align:middle line:84%
+So next space for this same
+matrix is the row space.
+
+00:07:08.360 --> 00:07:10.750 align:middle line:84%
+But I like that
+letter C. And I don't
+
+00:07:10.750 --> 00:07:13.790 align:middle line:84%
+want to introduce a brand-new
+letter if I don't have to.
+
+00:07:13.790 --> 00:07:17.680 align:middle line:84%
+So what I do is
+transpose the matrix.
+
+00:07:17.680 --> 00:07:22.490 align:middle line:84%
+"Transpose" means the matrix
+gets turned on its side.
+
+00:07:22.490 --> 00:07:28.390 align:middle line:84%
+And 1,4 was the first column,
+and now it's the first row.
+
+00:07:28.390 --> 00:07:31.340 align:middle line:84%
+And so now I have a
+different shape matrix.
+
+00:07:31.340 --> 00:07:34.270 align:middle line:84%
+It has three rows
+and two columns.
+
+00:07:34.270 --> 00:07:37.880 align:middle line:84%
+And now I'm taking
+combinations of those.
+
+00:07:37.880 --> 00:07:41.030 align:middle line:90%
+And what do I get?
+
+00:07:41.030 --> 00:07:42.490 align:middle line:90%
+Here's a good example.
+
+00:07:42.490 --> 00:07:47.270 align:middle line:84%
+I have two columns,
+2 vectors, A1 and A2.
+
+00:07:47.270 --> 00:07:50.920 align:middle line:84%
+And they are in
+three-dimensional space.
+
+00:07:50.920 --> 00:07:53.680 align:middle line:84%
+So one vector in three
+dimensional space
+
+00:07:53.680 --> 00:07:55.640 align:middle line:90%
+is just along a line.
+
+00:07:55.640 --> 00:07:58.490 align:middle line:90%
+And if I took all the--
+
+00:07:58.490 --> 00:08:01.320 align:middle line:84%
+if I multiply it by anything,
+I'd get the whole line,
+
+00:08:01.320 --> 00:08:03.300 align:middle line:90%
+but it would be just a line.
+
+00:08:03.300 --> 00:08:06.720 align:middle line:84%
+But now, I throw in
+the second column.
+
+00:08:06.720 --> 00:08:10.830 align:middle line:84%
+That, by itself, would give me
+a line in another direction.
+
+00:08:10.830 --> 00:08:13.580 align:middle line:84%
+But when I take all
+points on one line
+
+00:08:13.580 --> 00:08:16.970 align:middle line:84%
+plus all points
+on the other line,
+
+00:08:16.970 --> 00:08:20.900 align:middle line:84%
+I fill a plane, a
+two-dimensional plane.
+
+00:08:20.900 --> 00:08:24.740 align:middle line:84%
+I nearly said the whole
+space, but that's wrong.
+
+00:08:24.740 --> 00:08:29.880 align:middle line:84%
+So the row space here is
+a two-dimensional space,
+
+00:08:29.880 --> 00:08:34.890 align:middle line:90%
+a plane inside 3D.
+
+00:08:34.890 --> 00:08:38.880 align:middle line:84%
+All these columns
+have three components.
+
+00:08:38.880 --> 00:08:41.909 align:middle line:84%
+So they're vectors in
+three-dimensional space.
+
+00:08:41.909 --> 00:08:44.970 align:middle line:84%
+So we're in the
+space we live in, 3D.
+
+00:08:44.970 --> 00:08:52.700 align:middle line:84%
+But the A1 and A2 and
+their combinations
+
+00:08:52.700 --> 00:08:56.150 align:middle line:90%
+fill a plane in that space.
+
+00:08:56.150 --> 00:09:01.050 align:middle line:84%
+So this is the second
+of our four subspaces.
+
+00:09:01.050 --> 00:09:05.690 align:middle line:84%
+And you can read
+below, when I'm taking
+
+00:09:05.690 --> 00:09:08.180 align:middle line:84%
+negative combinations,
+that gives me
+
+00:09:08.180 --> 00:09:12.020 align:middle line:84%
+the vectors in the
+opposite direction.
+
+00:09:12.020 --> 00:09:18.360 align:middle line:84%
+v1 and v2 can be any numbers,
+decimals, fractions, whatever.
+
+00:09:18.360 --> 00:09:21.410 align:middle line:84%
+So here's a picture
+of this space.
+
+00:09:21.410 --> 00:09:22.650 align:middle line:90%
+I like this picture.
+
+00:09:22.650 --> 00:09:25.520 align:middle line:84%
+I think it's got just about
+the right number of vectors
+
+00:09:25.520 --> 00:09:28.920 align:middle line:90%
+to show you the combinations.
+
+00:09:28.920 --> 00:09:34.880 align:middle line:84%
+This is only whatever it is,
+25 combinations or something.
+
+00:09:34.880 --> 00:09:36.510 align:middle line:90%
+No, just 20.
+
+00:09:36.510 --> 00:09:38.970 align:middle line:90%
+So we have 20 points.
+
+00:09:38.970 --> 00:09:44.570 align:middle line:84%
+But that's enough, I think,
+to visualize the whole plane
+
+00:09:44.570 --> 00:09:49.680 align:middle line:84%
+because if we take a fraction of
+those, we fill in that inside.
+
+00:09:49.680 --> 00:09:53.420 align:middle line:84%
+But also, we take 3
+times them and 4--
+
+00:09:53.420 --> 00:09:56.600 align:middle line:84%
+any number times
+these particular
+
+00:09:56.600 --> 00:10:01.150 align:middle line:84%
+vectors, and they'll go
+outside the part I've drawn.
+
+00:10:01.150 --> 00:10:06.750 align:middle line:84%
+So I've drawn a part of the
+row space of the matrix,
+
+00:10:06.750 --> 00:10:08.920 align:middle line:90%
+combinations of the rows.
+
+00:10:08.920 --> 00:10:15.120 align:middle line:84%
+And I've marked out
+20 combinations--
+
+00:10:15.120 --> 00:10:18.570 align:middle line:90%
+1, 2, 3, 4-- maybe only 16.
+
+00:10:18.570 --> 00:10:24.060 align:middle line:84%
+Yeah, but it's enough
+for us to imagine
+
+00:10:24.060 --> 00:10:27.040 align:middle line:84%
+what the whole, filled-in
+plane would look like.
+
+00:10:27.040 --> 00:10:32.580 align:middle line:84%
+OK, so that's the other
+key space, the row space.
+
+00:10:32.580 --> 00:10:37.830 align:middle line:84%
+Now, only two more spaces
+to go in this example.
+
+00:10:37.830 --> 00:10:41.520 align:middle line:84%
+The null space,
+what does that mean?
+
+00:10:41.520 --> 00:10:44.230 align:middle line:90%
+Again, it's a space of vectors.
+
+00:10:44.230 --> 00:10:46.740 align:middle line:84%
+And in this, the null
+space of the matrix
+
+00:10:46.740 --> 00:10:53.700 align:middle line:84%
+has all the vectors x
+that give Ax equals 0.
+
+00:10:53.700 --> 00:10:57.750 align:middle line:84%
+If you know all
+those, then that's
+
+00:10:57.750 --> 00:11:00.020 align:middle line:90%
+a natural bunch of vectors.
+
+00:11:00.020 --> 00:11:04.270 align:middle line:84%
+So here, we have to
+solve Ax equals 0.
+
+00:11:04.270 --> 00:11:09.350 align:middle line:84%
+So you see the A matrix,
+the 1, 2, 3, 4, 5, 6.
+
+00:11:09.350 --> 00:11:11.320 align:middle line:90%
+And you see the x vector.
+
+00:11:11.320 --> 00:11:14.630 align:middle line:90%
+And you see the multiple.
+
+00:11:14.630 --> 00:11:16.810 align:middle line:90%
+So I did multiplication.
+
+00:11:16.810 --> 00:11:21.380 align:middle line:84%
+And I've got the
+dot products there.
+
+00:11:21.380 --> 00:11:23.330 align:middle line:90%
+And now I'm setting it to 0.
+
+00:11:23.330 --> 00:11:28.570 align:middle line:84%
+Do you see any x1 and
+x2 and x3 that work?
+
+00:11:28.570 --> 00:11:34.850 align:middle line:84%
+I have two equations, both
+with 0 on the right-hand side.
+
+00:11:34.850 --> 00:11:36.820 align:middle line:84%
+And they have a
+solution because I have
+
+00:11:36.820 --> 00:11:39.470 align:middle line:90%
+three unknowns, two equations.
+
+00:11:39.470 --> 00:11:43.300 align:middle line:84%
+So there should be
+some freedom here.
+
+00:11:43.300 --> 00:11:50.290 align:middle line:84%
+And there, at the bottom line of
+this slide, it gives the answer.
+
+00:11:50.290 --> 00:11:56.140 align:middle line:84%
+If I take 1 of the first
+column minus 2 of the second
+
+00:11:56.140 --> 00:11:59.890 align:middle line:90%
+plus 1 of the third, I get 0.
+
+00:11:59.890 --> 00:12:04.700 align:middle line:84%
+And that means I found
+something in the null space.
+
+00:12:04.700 --> 00:12:07.310 align:middle line:84%
+Do you see that, going
+back to the matrix?
+
+00:12:07.310 --> 00:12:12.110 align:middle line:84%
+If I add 1,4 and 3,
+6, that gives me 410.
+
+00:12:12.110 --> 00:12:15.440 align:middle line:90%
+And that's just twice 2, 5.
+
+00:12:15.440 --> 00:12:22.960 align:middle line:84%
+So that line of vectors, through
+1 minus 2, 1, is the null space.
+
+00:12:22.960 --> 00:12:25.040 align:middle line:90%
+If you've got the null space--
+
+00:12:25.040 --> 00:12:29.740 align:middle line:84%
+and that's what elimination
+in linear algebra,
+
+00:12:29.740 --> 00:12:32.740 align:middle line:90%
+finds a solution.
+
+00:12:32.740 --> 00:12:34.730 align:middle line:90%
+One more space to go.
+
+00:12:34.730 --> 00:12:39.910 align:middle line:84%
+And it is a little
+special because it only
+
+00:12:39.910 --> 00:12:41.750 align:middle line:90%
+contains the 0 vector.
+
+00:12:41.750 --> 00:12:47.330 align:middle line:84%
+So again, this is the
+null space of A transpose.
+
+00:12:47.330 --> 00:12:50.950 align:middle line:84%
+So I flipped those rows and
+made them columns again,
+
+00:12:50.950 --> 00:12:52.520 align:middle line:90%
+in A transpose.
+
+00:12:52.520 --> 00:12:56.870 align:middle line:84%
+Now I have three equations
+and only two unknowns.
+
+00:12:56.870 --> 00:13:01.450 align:middle line:84%
+And there could be solutions if
+I had three equations and two
+
+00:13:01.450 --> 00:13:01.950 align:middle line:90%
+unknowns.
+
+00:13:01.950 --> 00:13:02.520 align:middle line:90%
+There could.
+
+00:13:02.520 --> 00:13:04.830 align:middle line:90%
+There's always the 0 solution.
+
+00:13:04.830 --> 00:13:07.640 align:middle line:84%
+And in this case,
+that's all there is.
+
+00:13:07.640 --> 00:13:08.880 align:middle line:90%
+That's all there is.
+
+00:13:08.880 --> 00:13:10.550 align:middle line:90%
+Those two columns are in--
+
+00:13:10.550 --> 00:13:15.920 align:middle line:84%
+1 2, 3, that column
+is a vector in 3D.
+
+00:13:15.920 --> 00:13:19.490 align:middle line:90%
+4, 5, 6 points another way.
+
+00:13:19.490 --> 00:13:22.760 align:middle line:84%
+And any combination
+is just going
+
+00:13:22.760 --> 00:13:27.540 align:middle line:84%
+to have some part of 1, 2,
+3 and some part of 4, 5, 6.
+
+00:13:27.540 --> 00:13:32.580 align:middle line:84%
+The only way to get to the 0
+vector is to have 0 of each.
+
+00:13:32.580 --> 00:13:36.860 align:middle line:84%
+So the only solution to
+these three equations
+
+00:13:36.860 --> 00:13:41.150 align:middle line:90%
+with two unknowns is 0 and 0.
+
+00:13:41.150 --> 00:13:45.920 align:middle line:84%
+So the null space of A
+transpose in this example
+
+00:13:45.920 --> 00:13:50.240 align:middle line:90%
+was pretty small.
+
+00:13:50.240 --> 00:13:53.640 align:middle line:84%
+It's got one vector in
+it though, the 0 vector.
+
+00:13:53.640 --> 00:13:54.980 align:middle line:90%
+But that's all.
+
+00:13:54.980 --> 00:13:58.090 align:middle line:84%
+So now we've done
+the four spaces.
+
+00:13:58.090 --> 00:14:00.900 align:middle line:90%
+May I bring back the picture?
+
+00:14:00.900 --> 00:14:03.870 align:middle line:84%
+And you'll see how
+they fit again.
+
+00:14:03.870 --> 00:14:06.060 align:middle line:90%
+So this is the column space.
+
+00:14:06.060 --> 00:14:07.360 align:middle line:90%
+Let's review.
+
+00:14:07.360 --> 00:14:11.290 align:middle line:84%
+The column space had
+two columns in it.
+
+00:14:11.290 --> 00:14:15.450 align:middle line:84%
+It didn't need all three
+columns of A. It just
+
+00:14:15.450 --> 00:14:19.290 align:middle line:84%
+had two columns and
+their combinations,
+
+00:14:19.290 --> 00:14:22.620 align:middle line:84%
+which picked up
+the third column.
+
+00:14:22.620 --> 00:14:26.410 align:middle line:90%
+So it was dimension two.
+
+00:14:26.410 --> 00:14:31.890 align:middle line:90%
+This space, this matrix, has--
+
+00:14:31.890 --> 00:14:35.620 align:middle line:84%
+the letter r stands for
+the rank of the matrix.
+
+00:14:35.620 --> 00:14:40.080 align:middle line:84%
+And that's the number
+of independent columns.
+
+00:14:40.080 --> 00:14:43.660 align:middle line:84%
+And in this case, you
+remember there were two.
+
+00:14:43.660 --> 00:14:45.580 align:middle line:90%
+The third one wasn't important.
+
+00:14:45.580 --> 00:14:48.750 align:middle line:84%
+And it also-- this
+is a beautiful fact--
+
+00:14:48.750 --> 00:14:53.080 align:middle line:84%
+that same r is the number
+of independent rows.
+
+00:14:53.080 --> 00:14:57.100 align:middle line:84%
+And you remember this
+matrix had just two rows
+
+00:14:57.100 --> 00:14:58.460 align:middle line:90%
+and they were independent.
+
+00:14:58.460 --> 00:15:00.820 align:middle line:90%
+So the rank is 2.
+
+00:15:00.820 --> 00:15:03.140 align:middle line:84%
+We can find the rank
+from the column space,
+
+00:15:03.140 --> 00:15:06.190 align:middle line:84%
+or we can find the
+rank from the row space
+
+00:15:06.190 --> 00:15:09.940 align:middle line:84%
+And a beautiful
+bit of mathematics
+
+00:15:09.940 --> 00:15:16.330 align:middle line:84%
+is that the number of
+vectors you need is the same.
+
+00:15:16.330 --> 00:15:22.450 align:middle line:84%
+And then the null
+space of A, I think
+
+00:15:22.450 --> 00:15:26.770 align:middle line:84%
+we found one vector
+perpendicular to the rows.
+
+00:15:26.770 --> 00:15:31.510 align:middle line:84%
+And the null space
+of A transpose
+
+00:15:31.510 --> 00:15:36.050 align:middle line:84%
+might have been 0 in
+that case, or vice versa.
+
+00:15:36.050 --> 00:15:42.730 align:middle line:84%
+Anyway, we have
+found all the numbers
+
+00:15:42.730 --> 00:15:44.660 align:middle line:90%
+that go with the example.
+
+00:15:44.660 --> 00:15:49.490 align:middle line:84%
+But here, you're seeing not an
+example, but the big picture.
+
+00:15:49.490 --> 00:15:53.480 align:middle line:84%
+This is the fundamental
+picture of linear algebra.
+
+00:15:53.480 --> 00:16:00.290 align:middle line:84%
+And I've learned that in reading
+that section of my textbook,
+
+00:16:00.290 --> 00:16:04.750 align:middle line:84%
+students really bring
+things together.
+
+00:16:04.750 --> 00:16:07.970 align:middle line:90%
+OK, so let's see.
+
+00:16:07.970 --> 00:16:12.560 align:middle line:84%
+What do I want to say next
+about these four subspaces?
+
+00:16:12.560 --> 00:16:17.050 align:middle line:84%
+Apart from recommending that
+you take some matrix yourself
+
+00:16:17.050 --> 00:16:19.930 align:middle line:84%
+and figure out the
+four subspaces?
+
+00:16:19.930 --> 00:16:23.500 align:middle line:84%
+So here's the fact that
+I've been talking about,
+
+00:16:23.500 --> 00:16:26.180 align:middle line:84%
+the column rank
+equaling the row rank.
+
+00:16:26.180 --> 00:16:30.770 align:middle line:84%
+And that's a beautiful
+but not obvious fact.
+
+00:16:30.770 --> 00:16:35.000 align:middle line:84%
+If you had a 50 by
+70 matrix, well,
+
+00:16:35.000 --> 00:16:37.390 align:middle line:84%
+just finding how many
+independent columns
+
+00:16:37.390 --> 00:16:40.780 align:middle line:84%
+and how many independent
+rows would be a challenge.
+
+00:16:40.780 --> 00:16:43.400 align:middle line:84%
+But the numbers
+would be the same.
+
+00:16:43.400 --> 00:16:45.250 align:middle line:84%
+The number of
+independent columns
+
+00:16:45.250 --> 00:16:47.450 align:middle line:84%
+equals the number
+of independent rows.
+
+00:16:47.450 --> 00:16:50.390 align:middle line:84%
+That's just linear
+algebra magic.
+
+00:16:50.390 --> 00:16:52.670 align:middle line:90%
+And that number, we call r.
+
+00:16:52.670 --> 00:16:56.720 align:middle line:84%
+So that measures the
+real size of the matrix
+
+00:16:56.720 --> 00:17:03.180 align:middle line:84%
+And every textbook
+has to prove that.
+
+00:17:03.180 --> 00:17:10.380 align:middle line:84%
+And I like to build it
+out of this factorization.
+
+00:17:10.380 --> 00:17:14.180 align:middle line:84%
+For me, factorizations are
+fundamental to linear algebra,
+
+00:17:14.180 --> 00:17:15.820 align:middle line:90%
+for everybody, really.
+
+00:17:15.820 --> 00:17:19.819 align:middle line:90%
+
+
+00:17:19.819 --> 00:17:23.180 align:middle line:84%
+I'll come back in
+on another day,
+
+00:17:23.180 --> 00:17:26.609 align:middle line:84%
+maybe to talk about
+that factorization.
+
+00:17:26.609 --> 00:17:28.610 align:middle line:90%
+But the rank is 2, here.
+
+00:17:28.610 --> 00:17:34.220 align:middle line:84%
+Here is our friendly matrix,
+A. And we divided it into--
+
+00:17:34.220 --> 00:17:40.080 align:middle line:84%
+we took the independent columns,
+1, 4 and 2, 5 as the C matrix.
+
+00:17:40.080 --> 00:17:42.650 align:middle line:84%
+And then the R matrix,
+we just filled in
+
+00:17:42.650 --> 00:17:44.660 align:middle line:90%
+to get the right answer.
+
+00:17:44.660 --> 00:17:50.910 align:middle line:84%
+And 2 was the number
+of independent columns.
+
+00:17:50.910 --> 00:17:54.000 align:middle line:84%
+And 2 is the number
+of independent rows.
+
+00:17:54.000 --> 00:17:59.310 align:middle line:84%
+So this A equals CR
+gives a beautiful proof
+
+00:17:59.310 --> 00:18:03.450 align:middle line:84%
+of that dimension
+theorem, dimension
+
+00:18:03.450 --> 00:18:06.960 align:middle line:84%
+of row space equal
+dimension of column space.
+
+00:18:06.960 --> 00:18:12.330 align:middle line:84%
+So that's just a nice
+part of the theory.
+
+00:18:12.330 --> 00:18:23.880 align:middle line:84%
+OK, now we are going to
+use the four subspaces.
+
+00:18:23.880 --> 00:18:26.850 align:middle line:84%
+Everybody now knows, the row
+space and the column space
+
+00:18:26.850 --> 00:18:28.990 align:middle line:90%
+have the same dimension, r.
+
+00:18:28.990 --> 00:18:32.730 align:middle line:84%
+And if I take something in
+the row space, multiply by A,
+
+00:18:32.730 --> 00:18:36.220 align:middle line:84%
+it's in the column
+space, of course.
+
+00:18:36.220 --> 00:18:43.620 align:middle line:84%
+Everything, when I multiply
+by A, fills the column space.
+
+00:18:43.620 --> 00:18:48.240 align:middle line:84%
+And for that part of the
+problem, from row space
+
+00:18:48.240 --> 00:18:53.970 align:middle line:84%
+to column space, from
+space of dimension r
+
+00:18:53.970 --> 00:19:00.810 align:middle line:84%
+to a space of dimension r,
+the matrix is invertible.
+
+00:19:00.810 --> 00:19:03.790 align:middle line:84%
+And I give a proof
+that you don't need.
+
+00:19:03.790 --> 00:19:07.900 align:middle line:84%
+But that's the sign of
+an invertible matrix,
+
+00:19:07.900 --> 00:19:13.650 align:middle line:90%
+when All vectors go to--
+
+00:19:13.650 --> 00:19:18.420 align:middle line:84%
+all different vectors here
+go to different vectors here.
+
+00:19:18.420 --> 00:19:22.570 align:middle line:84%
+And that's from row
+space to column space.
+
+00:19:22.570 --> 00:19:27.690 align:middle line:84%
+That's a key-- that's
+the heart of the matrix,
+
+00:19:27.690 --> 00:19:32.370 align:middle line:84%
+is the part that actually
+does something non-0,
+
+00:19:32.370 --> 00:19:35.280 align:middle line:84%
+that takes the row space
+to the column space.
+
+00:19:35.280 --> 00:19:42.820 align:middle line:84%
+And then you can think about
+the matrix that brings it back,
+
+00:19:42.820 --> 00:19:44.710 align:middle line:90%
+just undoes this.
+
+00:19:44.710 --> 00:19:47.700 align:middle line:84%
+And that's called
+the pseudoinverse.
+
+00:19:47.700 --> 00:19:52.530 align:middle line:84%
+And its symbol is A with
+a plus sign or a dagger.
+
+00:19:52.530 --> 00:19:59.170 align:middle line:84%
+So that's a newish,
+less familiar idea,
+
+00:19:59.170 --> 00:20:04.990 align:middle line:84%
+that because the matrix A,
+between row space and column
+
+00:20:04.990 --> 00:20:05.840 align:middle line:90%
+space--
+
+00:20:05.840 --> 00:20:09.460 align:middle line:84%
+the null space is not in
+the picture for this slide--
+
+00:20:09.460 --> 00:20:14.290 align:middle line:84%
+just between row space
+and column space,
+
+00:20:14.290 --> 00:20:19.550 align:middle line:84%
+that's a perfect match,
+those two spaces.
+
+00:20:19.550 --> 00:20:25.550 align:middle line:84%
+So there's a matrix that brings
+me backwards, an inverse matrix.
+
+00:20:25.550 --> 00:20:27.700 align:middle line:84%
+But it's called
+the pseudo inverse
+
+00:20:27.700 --> 00:20:33.700 align:middle line:84%
+because I'm ignoring
+any null spaces.
+
+00:20:33.700 --> 00:20:40.960 align:middle line:84%
+It's not a true inverse because
+a true inverse shouldn't
+
+00:20:40.960 --> 00:20:43.270 align:middle line:90%
+have a null space there.
+
+00:20:43.270 --> 00:20:46.820 align:middle line:90%
+OK, now, application.
+
+00:20:46.820 --> 00:20:49.580 align:middle line:84%
+So I've discussed
+the four subspaces.
+
+00:20:49.580 --> 00:20:52.540 align:middle line:84%
+And I suggest you
+figure out what they
+
+00:20:52.540 --> 00:20:55.310 align:middle line:90%
+might be for some other matrix.
+
+00:20:55.310 --> 00:21:02.540 align:middle line:84%
+But now, I want to use that
+idea in the most important type
+
+00:21:02.540 --> 00:21:06.000 align:middle line:90%
+of application for statistics.
+
+00:21:06.000 --> 00:21:08.330 align:middle line:90%
+It even has two names.
+
+00:21:08.330 --> 00:21:12.140 align:middle line:84%
+Statistics people
+call it regression.
+
+00:21:12.140 --> 00:21:15.810 align:middle line:84%
+And linear algebra people
+call it least squares.
+
+00:21:15.810 --> 00:21:20.480 align:middle line:90%
+And that's the problem there.
+
+00:21:20.480 --> 00:21:26.630 align:middle line:84%
+Find the vector x that
+makes Ax minus b as short as
+
+00:21:26.630 --> 00:21:29.550 align:middle line:90%
+possible minimizes the length.
+
+00:21:29.550 --> 00:21:32.820 align:middle line:84%
+If there's a solution
+to Ax equals b,
+
+00:21:32.820 --> 00:21:38.630 align:middle line:84%
+then we take that x and we
+get Ax minus b would be 0.
+
+00:21:38.630 --> 00:21:44.750 align:middle line:84%
+But when we have null
+spaces and things around,
+
+00:21:44.750 --> 00:21:48.560 align:middle line:84%
+we may not be able
+to get Ax equal b.
+
+00:21:48.560 --> 00:21:53.150 align:middle line:84%
+But what we can
+get, and do get, is
+
+00:21:53.150 --> 00:21:59.570 align:middle line:84%
+that equation A
+transpose times A times x
+
+00:21:59.570 --> 00:22:01.860 align:middle line:90%
+equals A transpose times b.
+
+00:22:01.860 --> 00:22:04.850 align:middle line:84%
+In other words, you
+could see actually,
+
+00:22:04.850 --> 00:22:09.080 align:middle line:84%
+by calculus if you took the
+derivative of Ax minus b
+
+00:22:09.080 --> 00:22:13.520 align:middle line:84%
+squared because you always take
+derivatives if you're minimizing
+
+00:22:13.520 --> 00:22:19.610 align:middle line:84%
+something, and set them to 0,
+it would lead to that equation.
+
+00:22:19.610 --> 00:22:24.540 align:middle line:84%
+That square brings
+in an A transpose.
+
+00:22:24.540 --> 00:22:28.100 align:middle line:90%
+And that's the equation you get.
+
+00:22:28.100 --> 00:22:33.050 align:middle line:84%
+So that's the equation
+that least squares problems
+
+00:22:33.050 --> 00:22:36.050 align:middle line:90%
+have to solve.
+
+00:22:36.050 --> 00:22:43.520 align:middle line:84%
+And it's one of the fundamental
+equations of linear algebra.
+
+00:22:43.520 --> 00:22:52.530 align:middle line:84%
+And so what I'm saying down
+here is, there's one x hat.
+
+00:22:52.530 --> 00:22:54.750 align:middle line:84%
+Now, I'm calling
+this solution here x
+
+00:22:54.750 --> 00:23:01.480 align:middle line:84%
+hat because I'm not
+solving Ax equals b.
+
+00:23:01.480 --> 00:23:03.640 align:middle line:90%
+I'm solving this easier.
+
+00:23:03.640 --> 00:23:07.170 align:middle line:84%
+I made more solutions or
+created some solutions
+
+00:23:07.170 --> 00:23:11.500 align:middle line:84%
+when I multiply both
+sides by A transpose.
+
+00:23:11.500 --> 00:23:16.090 align:middle line:84%
+So the solutions now,
+are called x hat.
+
+00:23:16.090 --> 00:23:19.150 align:middle line:84%
+And there's one solution
+in the null space.
+
+00:23:19.150 --> 00:23:24.720 align:middle line:84%
+There is one solution,
+x hat, in the row space
+
+00:23:24.720 --> 00:23:26.580 align:middle line:84%
+because the row space
+and the columns--
+
+00:23:26.580 --> 00:23:30.850 align:middle line:84%
+we have-- this is r
+equations and r unknowns.
+
+00:23:30.850 --> 00:23:35.680 align:middle line:84%
+And it's got a unique
+solution, x hat.
+
+00:23:35.680 --> 00:23:39.310 align:middle line:90%
+That x hat is the goal.
+
+00:23:39.310 --> 00:23:43.630 align:middle line:84%
+That's the answer to
+the regression problem,
+
+00:23:43.630 --> 00:23:45.150 align:middle line:90%
+the least squares problem.
+
+00:23:45.150 --> 00:23:53.490 align:middle line:84%
+X hat makes Ax minus b as
+small as we can make it.
+
+00:23:53.490 --> 00:23:56.170 align:middle line:84%
+That's the
+least-squares problem,
+
+00:23:56.170 --> 00:24:00.730 align:middle line:90%
+least squares, smallest square.
+
+00:24:00.730 --> 00:24:05.470 align:middle line:84%
+And so that's the
+one we're after.
+
+00:24:05.470 --> 00:24:09.850 align:middle line:84%
+O, just to finish up on
+the pseudoinverse, which
+
+00:24:09.850 --> 00:24:14.890 align:middle line:84%
+is a cool idea, let me
+come back to the main slide
+
+00:24:14.890 --> 00:24:17.590 align:middle line:84%
+of the whole talk,
+the four subspaces,
+
+00:24:17.590 --> 00:24:22.060 align:middle line:84%
+and ask what the
+pseudoinverse does.
+
+00:24:22.060 --> 00:24:24.890 align:middle line:84%
+You remember what
+the matrix A does.
+
+00:24:24.890 --> 00:24:29.840 align:middle line:84%
+It takes a vector in the
+row space, multiply by A,
+
+00:24:29.840 --> 00:24:32.290 align:middle line:84%
+you get something
+in the column space.
+
+00:24:32.290 --> 00:24:37.300 align:middle line:84%
+Something in the null space,
+you multiply by A and you get 0.
+
+00:24:37.300 --> 00:24:39.410 align:middle line:90%
+Now we want to go backwards.
+
+00:24:39.410 --> 00:24:42.520 align:middle line:84%
+So the beauty is
+that this part, which
+
+00:24:42.520 --> 00:24:49.220 align:middle line:84%
+is what we want to just reverse,
+those have the same dimension.
+
+00:24:49.220 --> 00:24:54.350 align:middle line:84%
+So we're fundamentally looking
+at a square matrix which has
+
+00:24:54.350 --> 00:24:56.910 align:middle line:90%
+an inverse when we're up top.
+
+00:24:56.910 --> 00:24:59.430 align:middle line:84%
+So that's what the
+pseudoinverse is.
+
+00:24:59.430 --> 00:25:02.870 align:middle line:90%
+It takes the y back to x.
+
+00:25:02.870 --> 00:25:09.020 align:middle line:84%
+And what does it do to these
+Sends them to 0 just the way
+
+00:25:09.020 --> 00:25:10.590 align:middle line:90%
+A transpose does.
+
+00:25:10.590 --> 00:25:14.750 align:middle line:84%
+So the pseudoinverse
+gives the correct inverse
+
+00:25:14.750 --> 00:25:17.520 align:middle line:84%
+up here where the
+real action is.
+
+00:25:17.520 --> 00:25:21.650 align:middle line:84%
+And down here, where
+vectors are sent to 0--
+
+00:25:21.650 --> 00:25:23.790 align:middle line:90%
+can't bring them back from 0.
+
+00:25:23.790 --> 00:25:25.580 align:middle line:90%
+They're dead.
+
+00:25:25.580 --> 00:25:30.180 align:middle line:90%
+So every vector here goes to 0.
+
+00:25:30.180 --> 00:25:34.100 align:middle line:90%
+So that's the pseudoinverse.
+
+00:25:34.100 --> 00:25:38.220 align:middle line:84%
+The four subspaces are just
+reversed, right to left.
+
+00:25:38.220 --> 00:25:42.240 align:middle line:90%
+And it's a useful idea--
+
+00:25:42.240 --> 00:25:45.150 align:middle line:90%
+not the most basic idea.
+
+00:25:45.150 --> 00:25:46.890 align:middle line:84%
+It doesn't show
+up in all courses.
+
+00:25:46.890 --> 00:25:49.920 align:middle line:84%
+But when we had the
+four subspaces here,
+
+00:25:49.920 --> 00:25:53.820 align:middle line:84%
+it was so easy to tell you
+what the pseudoinverse is.
+
+00:25:53.820 --> 00:25:55.490 align:middle line:90%
+So it just takes--
+
+00:25:55.490 --> 00:25:57.960 align:middle line:90%
+it's so neat with this figure.
+
+00:25:57.960 --> 00:26:00.980 align:middle line:84%
+It takes each vector
+in the column space
+
+00:26:00.980 --> 00:26:04.830 align:middle line:84%
+back to the vector in the
+row space where it came from.
+
+00:26:04.830 --> 00:26:08.520 align:middle line:84%
+So that's A plus
+the pseudoinverse.
+
+00:26:08.520 --> 00:26:10.020 align:middle line:90%
+OK, thank you.
+
+00:26:10.020 --> 00:26:13.860 align:middle line:84%
+That's the four
+subspaces of any matrix.
+
+00:26:13.860 --> 00:26:18.290 align:middle line:84%
+And you'll remember that if a
+matrix is invertible, square
+
+00:26:18.290 --> 00:26:23.300 align:middle line:84%
+and invertible, these two spaces
+are gone, and we simply have--
+
+00:26:23.300 --> 00:26:27.810 align:middle line:84%
+the row space and the column
+space are both the full space.
+
+00:26:27.810 --> 00:26:32.220 align:middle line:84%
+And we have a perfect
+one-to-one exchange.
+
+00:26:32.220 --> 00:26:36.390 align:middle line:84%
+And luckily, a lot of
+matrices are invertible.
+
+00:26:36.390 --> 00:26:40.070 align:middle line:84%
+But this covers the
+case of matrices.
+
+00:26:40.070 --> 00:26:43.170 align:middle line:84%
+Invertible or not,
+square or not,
+
+00:26:43.170 --> 00:26:47.580 align:middle line:84%
+every matrix has got those
+four fundamental subspaces.
+
+00:26:47.580 --> 00:26:49.480 align:middle line:90%
+Thank you.
+
+00:26:49.480 --> 00:26:55.000 align:middle line:90%

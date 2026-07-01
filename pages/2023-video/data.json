@@ -1,0 +1,6 @@
+
+{
+  "title":"2023 Video",
+  "content":" Description In this video, Professor Strang provides an overall look at linear algebra by highlighting five different ways that a matrix gets factored.\nFor every matrix A, four key vector spaces are the row space and nullspace of A and its transpose. To compute with A, we factor it into A = (column space basis) times (row space basis). The simplest basis uses independent columns taken directly from the matrix A. The best bases of all use *orthogonal* vectors from the column space and the row space of A. These \u0026ldquo;singular vectors\u0026rdquo; produce the great Singular Value Decomposition!\nSlides Used in this Video: Five Factorizations of a Matrix (PDF)\nInstructor: Gilbert Strang\nViewing videos requires an internet connection Your browser does not support some features required to play this video. Please update your browser to the latest version for the best experience. You can also download the video to watch it offline. View video page Download video Download transcript "}
+
+

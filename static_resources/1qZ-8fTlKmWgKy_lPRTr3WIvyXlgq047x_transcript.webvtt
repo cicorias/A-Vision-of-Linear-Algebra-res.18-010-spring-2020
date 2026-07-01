@@ -1,0 +1,2188 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.456 align:middle line:84%
+[SQUEAKING]
+[RUSTLING] [CLICKING]
+
+00:00:05.456 --> 00:00:12.110 align:middle line:90%
+
+
+00:00:12.110 --> 00:00:16.364 align:middle line:84%
+GILBERT STRANG:
+This lecture is--
+
+00:00:16.364 --> 00:00:18.080 align:middle line:90%
+applies to every matrix.
+
+00:00:18.080 --> 00:00:24.170 align:middle line:84%
+And it comes, really, near the
+beginning of linear algebra.
+
+00:00:24.170 --> 00:00:31.260 align:middle line:84%
+Elimination is the powerful
+way to make the matrix simpler.
+
+00:00:31.260 --> 00:00:34.280 align:middle line:84%
+Get a lot of zeros in
+it is what is actually
+
+00:00:34.280 --> 00:00:37.280 align:middle line:90%
+achieved by elimination.
+
+00:00:37.280 --> 00:00:39.980 align:middle line:90%
+But then it's a little question.
+
+00:00:39.980 --> 00:00:41.750 align:middle line:90%
+What have I done?
+
+00:00:41.750 --> 00:00:43.950 align:middle line:90%
+How do I describe the answer?
+
+00:00:43.950 --> 00:00:47.720 align:middle line:84%
+And I think factorization,
+which you'll
+
+00:00:47.720 --> 00:00:52.670 align:middle line:84%
+see are the fundamental theme
+in linear algebra, are--
+
+00:00:52.670 --> 00:00:57.090 align:middle line:84%
+give a great description
+of elimination.
+
+00:00:57.090 --> 00:00:58.940 align:middle line:90%
+You can see what you've done.
+
+00:00:58.940 --> 00:01:06.590 align:middle line:84%
+And this factorization
+takes any matrix A,
+
+00:01:06.590 --> 00:01:09.950 align:middle line:84%
+any rectangular matrix,
+square or rectangular,
+
+00:01:09.950 --> 00:01:15.500 align:middle line:84%
+and finds a column matrix and
+a row matrix that multiply.
+
+00:01:15.500 --> 00:01:21.310 align:middle line:84%
+So it's maybe the first
+of our six factorizations
+
+00:01:21.310 --> 00:01:25.190 align:middle line:84%
+that really organize the
+linear algebra course.
+
+00:01:25.190 --> 00:01:27.350 align:middle line:90%
+So we're ready to start on this.
+
+00:01:27.350 --> 00:01:29.270 align:middle line:90%
+So elimination is familiar.
+
+00:01:29.270 --> 00:01:32.371 align:middle line:90%
+But this factorization is more--
+
+00:01:32.371 --> 00:01:35.530 align:middle line:90%
+is newer.
+
+00:01:35.530 --> 00:01:37.970 align:middle line:90%
+So I'm going to take an example.
+
+00:01:37.970 --> 00:01:41.633 align:middle line:84%
+There is a matrix A,
+three-by-four, pretty arbitrary
+
+00:01:41.633 --> 00:01:42.133 align:middle line:90%
+matrix.
+
+00:01:42.133 --> 00:01:45.340 align:middle line:90%
+
+
+00:01:45.340 --> 00:01:48.050 align:middle line:84%
+And I want to do
+elimination to it.
+
+00:01:48.050 --> 00:01:50.230 align:middle line:84%
+Let me just describe
+elimination,
+
+00:01:50.230 --> 00:01:52.670 align:middle line:90%
+how it would start in words.
+
+00:01:52.670 --> 00:01:57.380 align:middle line:84%
+I would say, I want to
+turn that 3 into a 0.
+
+00:01:57.380 --> 00:02:01.490 align:middle line:84%
+So I take 3 times row 1
+and subtract from row 2.
+
+00:02:01.490 --> 00:02:03.410 align:middle line:90%
+And that gives me a 0 there.
+
+00:02:03.410 --> 00:02:05.150 align:middle line:90%
+And it gives me something else.
+
+00:02:05.150 --> 00:02:09.949 align:middle line:84%
+And I take 4 times
+row 1 from row 3.
+
+00:02:09.949 --> 00:02:14.325 align:middle line:90%
+And that gives me a 0, I think.
+
+00:02:14.325 --> 00:02:17.410 align:middle line:90%
+
+
+00:02:17.410 --> 00:02:21.280 align:middle line:84%
+This is the process that
+you repeat, multiples--
+
+00:02:21.280 --> 00:02:26.710 align:middle line:84%
+and the subtractions
+can go upwards here.
+
+00:02:26.710 --> 00:02:31.240 align:middle line:84%
+After I've taken three
+of these away from row 2,
+
+00:02:31.240 --> 00:02:32.990 align:middle line:90%
+I have a new row 2.
+
+00:02:32.990 --> 00:02:38.080 align:middle line:84%
+I can take some multiple of
+that row 2 away from row 1
+
+00:02:38.080 --> 00:02:42.100 align:middle line:90%
+and produce that 0.
+
+00:02:42.100 --> 00:02:47.260 align:middle line:84%
+I don't plan to discuss all the
+horrible details of elimination
+
+00:02:47.260 --> 00:02:49.840 align:middle line:90%
+right here, just this--
+
+00:02:49.840 --> 00:02:52.370 align:middle line:84%
+but I'll tell you
+the operations.
+
+00:02:52.370 --> 00:02:57.420 align:middle line:84%
+And for this matrix, I
+end up with that matrix.
+
+00:02:57.420 --> 00:03:03.100 align:middle line:84%
+This is what elimination goes
+to if we go the whole way.
+
+00:03:03.100 --> 00:03:05.620 align:middle line:90%
+We get a couple of columns.
+
+00:03:05.620 --> 00:03:13.540 align:middle line:84%
+So how do I understand this
+matrix Z, which came from A?
+
+00:03:13.540 --> 00:03:15.150 align:middle line:90%
+Well, let's see.
+
+00:03:15.150 --> 00:03:19.930 align:middle line:84%
+If I look at the rows,
+I see two nonzero rows.
+
+00:03:19.930 --> 00:03:23.730 align:middle line:84%
+And that turns
+out-- they turn out
+
+00:03:23.730 --> 00:03:26.620 align:middle line:90%
+to be a basis for the row space.
+
+00:03:26.620 --> 00:03:30.330 align:middle line:84%
+The combinations of those
+two rows give me any--
+
+00:03:30.330 --> 00:03:32.820 align:middle line:90%
+all of the three rows of A.
+
+00:03:32.820 --> 00:03:35.440 align:middle line:90%
+And notice that there's a 0 row.
+
+00:03:35.440 --> 00:03:38.470 align:middle line:84%
+So the rank is only
+2 for this matrix.
+
+00:03:38.470 --> 00:03:43.650 align:middle line:84%
+This matrix has only
+two nonzero rows in--
+
+00:03:43.650 --> 00:03:46.570 align:middle line:84%
+when-- after-- at the
+end of elimination.
+
+00:03:46.570 --> 00:03:50.050 align:middle line:84%
+And so they're a basis
+for the row space,
+
+00:03:50.050 --> 00:03:51.850 align:middle line:90%
+which is two-dimensional.
+
+00:03:51.850 --> 00:03:54.660 align:middle line:90%
+And the columns, the first two--
+
+00:03:54.660 --> 00:03:58.130 align:middle line:84%
+so the first two
+columns here are--
+
+00:03:58.130 --> 00:03:59.970 align:middle line:90%
+that's the destination.
+
+00:03:59.970 --> 00:04:03.960 align:middle line:84%
+That's the goal of elimination,
+to get these ones and zeros.
+
+00:04:03.960 --> 00:04:08.300 align:middle line:84%
+So they tell us that
+these two columns were--
+
+00:04:08.300 --> 00:04:10.280 align:middle line:90%
+and we'll call those--
+
+00:04:10.280 --> 00:04:13.350 align:middle line:84%
+those are the first
+independent columns.
+
+00:04:13.350 --> 00:04:18.269 align:middle line:84%
+These columns are independent
+of the previous ones.
+
+00:04:18.269 --> 00:04:22.590 align:middle line:84%
+But the last two columns are
+combinations of the first two.
+
+00:04:22.590 --> 00:04:25.400 align:middle line:84%
+So the column space
+of this matrix
+
+00:04:25.400 --> 00:04:28.890 align:middle line:84%
+is the same as the
+column space is--
+
+00:04:28.890 --> 00:04:33.800 align:middle line:84%
+sorry, has the same
+basis, the same--
+
+00:04:33.800 --> 00:04:37.370 align:middle line:84%
+we learn about the column
+space of this matrix
+
+00:04:37.370 --> 00:04:39.900 align:middle line:84%
+from the column
+space of this one.
+
+00:04:39.900 --> 00:04:41.580 align:middle line:90%
+So that's point two.
+
+00:04:41.580 --> 00:04:46.010 align:middle line:84%
+The columns of A, these
+first two columns,
+
+00:04:46.010 --> 00:04:49.100 align:middle line:84%
+are a basis for the
+column space of A
+
+00:04:49.100 --> 00:04:56.370 align:middle line:84%
+because they became, clearly,
+the basis when we went to Z.
+
+00:04:56.370 --> 00:04:58.710 align:middle line:90%
+And finally, the null space--
+
+00:04:58.710 --> 00:05:02.940 align:middle line:84%
+if we want to solve
+Ax equals 0, we--
+
+00:05:02.940 --> 00:05:08.100 align:middle line:84%
+this makes us-- this moves
+us to solving Zx equals 0.
+
+00:05:08.100 --> 00:05:12.110 align:middle line:84%
+That null space is--
+null meaning 0 and that--
+
+00:05:12.110 --> 00:05:13.680 align:middle line:90%
+on the right-hand side.
+
+00:05:13.680 --> 00:05:19.080 align:middle line:90%
+So to solve Zx equals 0 is easy.
+
+00:05:19.080 --> 00:05:21.990 align:middle line:90%
+And we'll do it in a minute.
+
+00:05:21.990 --> 00:05:27.300 align:middle line:84%
+And that will be the same
+solutions as Ax equals 0.
+
+00:05:27.300 --> 00:05:29.923 align:middle line:84%
+So that's what
+elimination achieves.
+
+00:05:29.923 --> 00:05:33.600 align:middle line:90%
+
+
+00:05:33.600 --> 00:05:37.910 align:middle line:84%
+These subspaces have--
+move in a simple one--
+
+00:05:37.910 --> 00:05:42.620 align:middle line:84%
+simple form, are connected
+in a nice way from A to Z.
+
+00:05:42.620 --> 00:05:43.930 align:middle line:90%
+Ready for the next slide.
+
+00:05:43.930 --> 00:05:46.940 align:middle line:90%
+
+
+00:05:46.940 --> 00:05:48.745 align:middle line:90%
+And I make it happen.
+
+00:05:48.745 --> 00:05:52.970 align:middle line:90%
+
+
+00:05:52.970 --> 00:05:59.710 align:middle line:84%
+And now my new point is to see
+that elimination process, which
+
+00:05:59.710 --> 00:06:04.190 align:middle line:84%
+has been taught in linear
+algebra for quite a long time.
+
+00:06:04.190 --> 00:06:06.100 align:middle line:90%
+I want to see it.
+
+00:06:06.100 --> 00:06:12.580 align:middle line:84%
+This step from the A that we
+started with to the elimination
+
+00:06:12.580 --> 00:06:17.800 align:middle line:84%
+matrix that we ended with tells
+me that this original matrix
+
+00:06:17.800 --> 00:06:23.440 align:middle line:84%
+factors into a column matrix
+times a row matrix, C times R.
+
+00:06:23.440 --> 00:06:26.680 align:middle line:84%
+That'll be then the
+first factorization
+
+00:06:26.680 --> 00:06:29.210 align:middle line:90%
+in the linear algebra textbook.
+
+00:06:29.210 --> 00:06:30.860 align:middle line:90%
+It comes first.
+
+00:06:30.860 --> 00:06:33.970 align:middle line:84%
+And then the great
+factorizations
+
+00:06:33.970 --> 00:06:38.950 align:middle line:84%
+of linear algebra, like
+eigenvalues and singular values,
+
+00:06:38.950 --> 00:06:40.210 align:middle line:90%
+are--
+
+00:06:40.210 --> 00:06:42.410 align:middle line:90%
+build out of this.
+
+00:06:42.410 --> 00:06:44.030 align:middle line:90%
+But this is a factorization.
+
+00:06:44.030 --> 00:06:48.880 align:middle line:84%
+Every matrix A factors
+by doing that elimination
+
+00:06:48.880 --> 00:06:51.980 align:middle line:90%
+into the column matrix.
+
+00:06:51.980 --> 00:06:55.870 align:middle line:84%
+It has two independent
+columns, just as A has.
+
+00:06:55.870 --> 00:06:59.810 align:middle line:84%
+And it has two independent
+rows, just as A has.
+
+00:06:59.810 --> 00:07:01.850 align:middle line:90%
+And what does that tell us?
+
+00:07:01.850 --> 00:07:05.290 align:middle line:84%
+That tells us that
+2 equaling 2 there--
+
+00:07:05.290 --> 00:07:08.440 align:middle line:84%
+that the column rank
+and the row rank
+
+00:07:08.440 --> 00:07:13.480 align:middle line:84%
+are the same, which is really
+the first wonderful fact
+
+00:07:13.480 --> 00:07:14.560 align:middle line:90%
+in linear algebra--
+
+00:07:14.560 --> 00:07:16.700 align:middle line:90%
+that if I take any matrix--
+
+00:07:16.700 --> 00:07:19.300 align:middle line:84%
+and if you just
+glance at that, you
+
+00:07:19.300 --> 00:07:22.870 align:middle line:84%
+can't see how many rows are
+independent, how many columns
+
+00:07:22.870 --> 00:07:23.660 align:middle line:90%
+are independent.
+
+00:07:23.660 --> 00:07:28.730 align:middle line:84%
+But the number is 2 in
+both cases, always equal.
+
+00:07:28.730 --> 00:07:31.090 align:middle line:90%
+Now I have to explain--
+
+00:07:31.090 --> 00:07:36.530 align:middle line:84%
+use matrix notation to
+say what that R matrix is.
+
+00:07:36.530 --> 00:07:40.690 align:middle line:84%
+So I start with
+A. I'll always use
+
+00:07:40.690 --> 00:07:44.360 align:middle line:84%
+little r for the rank, the
+number of independent columns.
+
+00:07:44.360 --> 00:07:47.050 align:middle line:84%
+And you remember
+that those go into C.
+
+00:07:47.050 --> 00:07:53.640 align:middle line:84%
+So I'm just able to tell
+you what the R factor is.
+
+00:07:53.640 --> 00:08:00.810 align:middle line:84%
+So that's maybe the key
+idea here that's not usually
+
+00:08:00.810 --> 00:08:01.780 align:middle line:90%
+in textbooks.
+
+00:08:01.780 --> 00:08:03.360 align:middle line:90%
+What is that R?
+
+00:08:03.360 --> 00:08:06.940 align:middle line:84%
+Well, it starts with
+the identity matrix.
+
+00:08:06.940 --> 00:08:11.460 align:middle line:84%
+And then it has a
+matrix F that accounts
+
+00:08:11.460 --> 00:08:14.080 align:middle line:90%
+for the dependent columns.
+
+00:08:14.080 --> 00:08:16.920 align:middle line:84%
+So the identity
+matrix is sitting
+
+00:08:16.920 --> 00:08:22.104 align:middle line:84%
+in the columns that
+are independent in A,
+
+00:08:22.104 --> 00:08:30.450 align:middle line:84%
+the first little r columns, the
+independent columns, and then
+
+00:08:30.450 --> 00:08:32.549 align:middle line:90%
+the F matrix.
+
+00:08:32.549 --> 00:08:34.360 align:middle line:90%
+So the F matrix--
+
+00:08:34.360 --> 00:08:39.580 align:middle line:84%
+the matrices there are
+dependent on the columns in C.
+
+00:08:39.580 --> 00:08:42.909 align:middle line:84%
+And that tells us that
+they're a combination.
+
+00:08:42.909 --> 00:08:52.730 align:middle line:84%
+So what's there is those columns
+of the matrix A have the form
+
+00:08:52.730 --> 00:08:57.420 align:middle line:84%
+C times F. So F is the matrix
+that makes this correct.
+
+00:08:57.420 --> 00:09:01.070 align:middle line:84%
+And annoyingly,
+there-- we may need
+
+00:09:01.070 --> 00:09:07.110 align:middle line:84%
+to reorder the columns
+because in my nice example,
+
+00:09:07.110 --> 00:09:10.800 align:middle line:84%
+the independent columns
+came first, columns 1 and 2.
+
+00:09:10.800 --> 00:09:14.340 align:middle line:84%
+But I could-- if I moved
+those off to the right,
+
+00:09:14.340 --> 00:09:16.730 align:middle line:84%
+then I need to get
+them back to the left
+
+00:09:16.730 --> 00:09:19.590 align:middle line:90%
+again for my nice picture.
+
+00:09:19.590 --> 00:09:22.740 align:middle line:84%
+And that permutation
+P that does it--
+
+00:09:22.740 --> 00:09:26.670 align:middle line:84%
+don't pay a lot of attention to
+P. Here's the important part--
+
+00:09:26.670 --> 00:09:30.770 align:middle line:84%
+the independent columns
+and then the matrix
+
+00:09:30.770 --> 00:09:34.550 align:middle line:84%
+that tells us how to get
+the dependent columns
+
+00:09:34.550 --> 00:09:39.861 align:middle line:84%
+from the independent
+columns by multiplying by F.
+
+00:09:39.861 --> 00:09:42.210 align:middle line:90%
+So that's the factorization.
+
+00:09:42.210 --> 00:09:45.020 align:middle line:90%
+And now I want to use it.
+
+00:09:45.020 --> 00:09:50.550 align:middle line:84%
+I did an example that involves
+P that requires a permutation.
+
+00:09:50.550 --> 00:09:52.140 align:middle line:90%
+It's a good example to look at.
+
+00:09:52.140 --> 00:09:54.900 align:middle line:84%
+So there's our
+original matrix A.
+
+00:09:54.900 --> 00:09:57.720 align:middle line:84%
+And if I look for the
+independent columns,
+
+00:09:57.720 --> 00:10:00.540 align:middle line:90%
+well, column 1 is great.
+
+00:10:00.540 --> 00:10:03.570 align:middle line:84%
+Column 2 is not so great
+because it's dependent.
+
+00:10:03.570 --> 00:10:07.590 align:middle line:84%
+It's just 2 times column
+1, nothing new in column 2.
+
+00:10:07.590 --> 00:10:09.840 align:middle line:90%
+So that's a dependent column.
+
+00:10:09.840 --> 00:10:14.070 align:middle line:84%
+And then column 3, we do
+have an independent column.
+
+00:10:14.070 --> 00:10:17.340 align:middle line:84%
+So the two independent
+columns go into C.
+
+00:10:17.340 --> 00:10:21.450 align:middle line:84%
+And that's the matrix
+that multiplies R.
+
+00:10:21.450 --> 00:10:26.900 align:middle line:84%
+And you see how a
+permutation in this form--
+
+00:10:26.900 --> 00:10:31.640 align:middle line:84%
+the identity is over on the--
+fully on the left side--
+
+00:10:31.640 --> 00:10:36.120 align:middle line:84%
+that this has columns
+1 and 2 as special.
+
+00:10:36.120 --> 00:10:40.330 align:middle line:84%
+But it's the permutation then
+that makes columns 1 and--
+
+00:10:40.330 --> 00:10:43.000 align:middle line:84%
+puts them into
+columns 1 and 3, which
+
+00:10:43.000 --> 00:10:47.950 align:middle line:84%
+are really the special
+independent columns for A, that
+
+00:10:47.950 --> 00:10:49.990 align:middle line:90%
+and that.
+
+00:10:49.990 --> 00:10:53.800 align:middle line:84%
+So that's just a word about
+P. And from now on, I'll
+
+00:10:53.800 --> 00:10:58.920 align:middle line:84%
+try to forget that there
+might be a P matrix.
+
+00:10:58.920 --> 00:11:03.250 align:middle line:84%
+The essential information--
+what does elimination
+
+00:11:03.250 --> 00:11:05.980 align:middle line:84%
+accomplish after all
+these thousands of years?
+
+00:11:05.980 --> 00:11:11.830 align:middle line:84%
+It was invented in China
+more than 2,000 years ago.
+
+00:11:11.830 --> 00:11:17.630 align:middle line:84%
+The information it is-- it tells
+us which columns are independent
+
+00:11:17.630 --> 00:11:20.170 align:middle line:90%
+there in the identity matrix--
+
+00:11:20.170 --> 00:11:22.220 align:middle line:90%
+shows up in those columns.
+
+00:11:22.220 --> 00:11:25.400 align:middle line:84%
+And it also tells
+us the matrix--
+
+00:11:25.400 --> 00:11:30.200 align:middle line:84%
+how the dependent ones come
+from the independent ones.
+
+00:11:30.200 --> 00:11:35.180 align:middle line:84%
+You multiply C by some matrix
+F, which elimination finds.
+
+00:11:35.180 --> 00:11:39.160 align:middle line:84%
+So elimination finds
+all these matrices,
+
+00:11:39.160 --> 00:11:41.200 align:middle line:90%
+as we saw in that example.
+
+00:11:41.200 --> 00:11:47.640 align:middle line:84%
+And now I want to use that to
+see what that matrix, right down
+
+00:11:47.640 --> 00:11:50.290 align:middle line:90%
+here with a slide or two--
+
+00:11:50.290 --> 00:11:55.510 align:middle line:84%
+just exactly what steps of
+elimination are allowed.
+
+00:11:55.510 --> 00:11:58.290 align:middle line:84%
+So elimination has
+three simple steps.
+
+00:11:58.290 --> 00:12:03.570 align:middle line:84%
+And all of them are
+reversible, like exchange
+
+00:12:03.570 --> 00:12:07.590 align:middle line:84%
+two rows because if I had
+a 0 in the top left corner,
+
+00:12:07.590 --> 00:12:08.680 align:middle line:90%
+I wouldn't want that.
+
+00:12:08.680 --> 00:12:10.533 align:middle line:90%
+So I would do a row exchange.
+
+00:12:10.533 --> 00:12:13.180 align:middle line:90%
+
+
+00:12:13.180 --> 00:12:15.430 align:middle line:90%
+I can divide a row by a number.
+
+00:12:15.430 --> 00:12:19.750 align:middle line:84%
+If I had a 2 in the top left
+corner, I'd rather have a 1.
+
+00:12:19.750 --> 00:12:22.210 align:middle line:90%
+So I just divide that row by 2.
+
+00:12:22.210 --> 00:12:28.800 align:middle line:84%
+And this is the main step to
+subtract a multiple of one row
+
+00:12:28.800 --> 00:12:30.070 align:middle line:90%
+from another row.
+
+00:12:30.070 --> 00:12:35.380 align:middle line:84%
+That doesn't change the row
+space, just changes the rows
+
+00:12:35.380 --> 00:12:36.220 align:middle line:90%
+themselves.
+
+00:12:36.220 --> 00:12:38.920 align:middle line:84%
+But their combinations
+have not changed.
+
+00:12:38.920 --> 00:12:43.720 align:middle line:84%
+All these three
+steps are reversible.
+
+00:12:43.720 --> 00:12:47.640 align:middle line:84%
+If I exchange two rows, I
+could exchange them again.
+
+00:12:47.640 --> 00:12:49.600 align:middle line:84%
+And I'd be back to
+where I started.
+
+00:12:49.600 --> 00:12:56.190 align:middle line:84%
+If I divide by 7, then I could
+multiply by 7, or divide by 1/7.
+
+00:12:56.190 --> 00:13:01.253 align:middle line:90%
+So this is what is always--
+
+00:13:01.253 --> 00:13:04.485 align:middle line:90%
+
+
+00:13:04.485 --> 00:13:08.080 align:middle line:84%
+if you get this topic in
+a linear algebra course,
+
+00:13:08.080 --> 00:13:11.080 align:middle line:84%
+this is the matrix
+that you get to.
+
+00:13:11.080 --> 00:13:15.060 align:middle line:84%
+And what I want to do is
+understand that matrix
+
+00:13:15.060 --> 00:13:16.890 align:middle line:90%
+as coming--
+
+00:13:16.890 --> 00:13:24.480 align:middle line:84%
+as entering a factorization of
+A. So I can use elimination.
+
+00:13:24.480 --> 00:13:30.240 align:middle line:84%
+But that's the picture
+of what I get, as we saw.
+
+00:13:30.240 --> 00:13:32.700 align:middle line:90%
+This is the key fact.
+
+00:13:32.700 --> 00:13:38.060 align:middle line:84%
+We're ending the
+work of elimination.
+
+00:13:38.060 --> 00:13:42.500 align:middle line:84%
+It will find out how many
+independent columns there are,
+
+00:13:42.500 --> 00:13:44.670 align:middle line:90%
+how many independent rows.
+
+00:13:44.670 --> 00:13:46.550 align:middle line:84%
+And that number is
+the same because we're
+
+00:13:46.550 --> 00:13:48.750 align:middle line:90%
+looking at the identity matrix.
+
+00:13:48.750 --> 00:13:57.570 align:middle line:84%
+And then we see this is the
+simplification of the matrix A.
+
+00:13:57.570 --> 00:13:58.770 align:middle line:90%
+So what can we do?
+
+00:13:58.770 --> 00:14:01.140 align:middle line:90%
+What do we learn from that?
+
+00:14:01.140 --> 00:14:04.730 align:middle line:84%
+So I put in a few
+slides just to say
+
+00:14:04.730 --> 00:14:08.180 align:middle line:90%
+how would you code elimination.
+
+00:14:08.180 --> 00:14:12.050 align:middle line:90%
+And it's really neat.
+
+00:14:12.050 --> 00:14:14.580 align:middle line:90%
+How does elimination work?
+
+00:14:14.580 --> 00:14:16.990 align:middle line:90%
+Well, column by column.
+
+00:14:16.990 --> 00:14:21.770 align:middle line:84%
+So suppose we have
+got k columns done
+
+00:14:21.770 --> 00:14:24.050 align:middle line:84%
+and we're ready
+for the next one.
+
+00:14:24.050 --> 00:14:27.330 align:middle line:84%
+We may have seven
+columns taken care of.
+
+00:14:27.330 --> 00:14:29.160 align:middle line:90%
+We're ready for column 8.
+
+00:14:29.160 --> 00:14:33.440 align:middle line:84%
+So this is what column 7
+looks like because it's
+
+00:14:33.440 --> 00:14:38.045 align:middle line:90%
+that same I, F, 0, 0, P picture.
+
+00:14:38.045 --> 00:14:39.930 align:middle line:84%
+Those seven columns
+are finished.
+
+00:14:39.930 --> 00:14:41.190 align:middle line:90%
+And now here's one.
+
+00:14:41.190 --> 00:14:44.450 align:middle line:84%
+And I let u be the
+upper part, upper half,
+
+00:14:44.450 --> 00:14:45.920 align:middle line:90%
+and l be the lower half.
+
+00:14:45.920 --> 00:14:51.090 align:middle line:84%
+U is the half that's or the
+part that's of the new column
+
+00:14:51.090 --> 00:14:53.850 align:middle line:84%
+that's-- that goes
+up at the top.
+
+00:14:53.850 --> 00:14:57.265 align:middle line:90%
+And even with the zeros goes l.
+
+00:14:57.265 --> 00:15:00.450 align:middle line:90%
+So what do we do?
+
+00:15:00.450 --> 00:15:03.990 align:middle line:84%
+And what does the elimination
+do with this next column?
+
+00:15:03.990 --> 00:15:06.920 align:middle line:84%
+So I'm describing
+elimination, again,
+
+00:15:06.920 --> 00:15:10.070 align:middle line:90%
+in a way you would code it.
+
+00:15:10.070 --> 00:15:12.690 align:middle line:90%
+I come to the new column.
+
+00:15:12.690 --> 00:15:13.700 align:middle line:90%
+And I want to know--
+
+00:15:13.700 --> 00:15:16.250 align:middle line:84%
+I want something, a
+picture like this,
+
+00:15:16.250 --> 00:15:21.090 align:middle line:90%
+with k moved up to k plus 1.
+
+00:15:21.090 --> 00:15:25.650 align:middle line:84%
+It's a lot to give you the--
+all the details of elimination.
+
+00:15:25.650 --> 00:15:30.640 align:middle line:84%
+But everybody catches on
+to them by doing a few,
+
+00:15:30.640 --> 00:15:34.280 align:middle line:90%
+either on a computer or by hand.
+
+00:15:34.280 --> 00:15:36.790 align:middle line:90%
+So our question is, this is--
+
+00:15:36.790 --> 00:15:39.370 align:middle line:84%
+I want a picture
+like this after--
+
+00:15:39.370 --> 00:15:41.150 align:middle line:90%
+with one more column in it.
+
+00:15:41.150 --> 00:15:43.690 align:middle line:84%
+And the question is,
+is this new column
+
+00:15:43.690 --> 00:15:47.210 align:middle line:90%
+going to feed into the identity?
+
+00:15:47.210 --> 00:15:52.090 align:middle line:84%
+Well, if l is the
+zero vector, if it's
+
+00:15:52.090 --> 00:15:59.800 align:middle line:84%
+all zeros below the
+pivot, then this u
+
+00:15:59.800 --> 00:16:06.100 align:middle line:84%
+will go along with F because
+we're not getting anything new.
+
+00:16:06.100 --> 00:16:08.990 align:middle line:90%
+We still have k nonzero rows.
+
+00:16:08.990 --> 00:16:12.010 align:middle line:84%
+So at this point, we
+have k nonzero rows,
+
+00:16:12.010 --> 00:16:18.290 align:middle line:84%
+or let's say whatever
+number we have.
+
+00:16:18.290 --> 00:16:22.540 align:middle line:84%
+And if l is 0,
+then the new column
+
+00:16:22.540 --> 00:16:27.285 align:middle line:84%
+is dependent on the old columns
+and doesn't add anything new.
+
+00:16:27.285 --> 00:16:30.120 align:middle line:90%
+
+
+00:16:30.120 --> 00:16:31.620 align:middle line:90%
+Again, I'll just repeat.
+
+00:16:31.620 --> 00:16:35.710 align:middle line:84%
+If l is the zero vector,
+if I'm all zeros here,
+
+00:16:35.710 --> 00:16:41.220 align:middle line:84%
+then that will go in with F.
+If it's not all zeros there,
+
+00:16:41.220 --> 00:16:50.860 align:middle line:84%
+then I'm going to do some row
+exchanges and some pivot steps.
+
+00:16:50.860 --> 00:16:56.020 align:middle line:84%
+What I can do is clear out all
+of l except for one nonzero.
+
+00:16:56.020 --> 00:16:57.750 align:middle line:90%
+That will be the new pivot.
+
+00:16:57.750 --> 00:17:00.485 align:middle line:84%
+Maybe the next--
+I hope the next--
+
+00:17:00.485 --> 00:17:03.570 align:middle line:90%
+
+
+00:17:03.570 --> 00:17:06.839 align:middle line:84%
+So if l is all
+zeros, the new column
+
+00:17:06.839 --> 00:17:11.770 align:middle line:84%
+joins with F. If l is not all 0,
+the new column is independent.
+
+00:17:11.770 --> 00:17:14.849 align:middle line:84%
+So we've hit another
+independent column.
+
+00:17:14.849 --> 00:17:20.460 align:middle line:84%
+And we do elimination
+on that column
+
+00:17:20.460 --> 00:17:26.579 align:middle line:84%
+to get it into the right
+form to be ready for column--
+
+00:17:26.579 --> 00:17:30.960 align:middle line:90%
+column k plus 2 is coming next.
+
+00:17:30.960 --> 00:17:33.510 align:middle line:84%
+The way to learn the
+steps of elimination
+
+00:17:33.510 --> 00:17:38.260 align:middle line:90%
+is to do them on a few matrices.
+
+00:17:38.260 --> 00:17:40.595 align:middle line:90%
+And I won't do more here.
+
+00:17:40.595 --> 00:17:43.650 align:middle line:90%
+
+
+00:17:43.650 --> 00:17:47.680 align:middle line:84%
+But I want you to know what
+is elimination telling us.
+
+00:17:47.680 --> 00:17:49.950 align:middle line:84%
+So the result of
+elimination tells
+
+00:17:49.950 --> 00:17:53.200 align:middle line:84%
+us which are the first
+independent columns.
+
+00:17:53.200 --> 00:17:55.470 align:middle line:84%
+They're the ones
+that end up with a 1,
+
+00:17:55.470 --> 00:17:59.170 align:middle line:90%
+with the identity matrix.
+
+00:17:59.170 --> 00:18:05.350 align:middle line:84%
+And those first columns back
+in A are the columns of C.
+
+00:18:05.350 --> 00:18:07.540 align:middle line:90%
+The row space is not changed.
+
+00:18:07.540 --> 00:18:12.010 align:middle line:84%
+Those operations of elimination
+don't change the row space.
+
+00:18:12.010 --> 00:18:14.500 align:middle line:90%
+But they give us a nice picture.
+
+00:18:14.500 --> 00:18:22.230 align:middle line:84%
+So this thing is-- this
+slide is really telling us
+
+00:18:22.230 --> 00:18:28.040 align:middle line:84%
+that the result of elimination
+is the identity matrix, the C
+
+00:18:28.040 --> 00:18:34.385 align:middle line:84%
+matrix, and zeros
+in the lower rows.
+
+00:18:34.385 --> 00:18:37.710 align:middle line:84%
+We can see how many rows are
+independent by how many--
+
+00:18:37.710 --> 00:18:40.370 align:middle line:84%
+the nonzero rows
+are all independent
+
+00:18:40.370 --> 00:18:44.180 align:middle line:90%
+because that identity is--
+
+00:18:44.180 --> 00:18:45.480 align:middle line:90%
+makes that.
+
+00:18:45.480 --> 00:18:50.790 align:middle line:84%
+So that's where we are at
+the end of elimination.
+
+00:18:50.790 --> 00:18:54.890 align:middle line:90%
+We have little r, the rank.
+
+00:18:54.890 --> 00:18:59.570 align:middle line:84%
+The dimension of the row space,
+the dimension of the column
+
+00:18:59.570 --> 00:19:01.530 align:middle line:90%
+space, is little r.
+
+00:19:01.530 --> 00:19:05.270 align:middle line:90%
+And we can see the basis for--
+
+00:19:05.270 --> 00:19:13.760 align:middle line:84%
+in C. And then we also have that
+matrix F. So we got to C and F.
+
+00:19:13.760 --> 00:19:18.740 align:middle line:84%
+And elimination
+finished by giving us
+
+00:19:18.740 --> 00:19:24.645 align:middle line:84%
+a picture of the original matrix
+much simplified, lots of zeros.
+
+00:19:24.645 --> 00:19:27.830 align:middle line:90%
+
+
+00:19:27.830 --> 00:19:30.520 align:middle line:90%
+And let's just apply it.
+
+00:19:30.520 --> 00:19:32.080 align:middle line:90%
+So here we go.
+
+00:19:32.080 --> 00:19:33.910 align:middle line:90%
+This is the payoff.
+
+00:19:33.910 --> 00:19:38.750 align:middle line:84%
+Do you remember our matrix
+that had 1, 3, 2, 7?
+
+00:19:38.750 --> 00:19:41.960 align:middle line:84%
+That was my example
+at the very beginning.
+
+00:19:41.960 --> 00:19:45.020 align:middle line:84%
+But it had some combination
+of those two rows.
+
+00:19:45.020 --> 00:19:47.830 align:middle line:84%
+So its third row
+I've just forgotten
+
+00:19:47.830 --> 00:19:51.370 align:middle line:84%
+because it turned out to
+be a combination of these
+
+00:19:51.370 --> 00:19:54.405 align:middle line:90%
+and gave us a row of zeros.
+
+00:19:54.405 --> 00:19:58.940 align:middle line:84%
+So these are the two
+equations in Ax equals 0.
+
+00:19:58.940 --> 00:20:01.090 align:middle line:84%
+We're looking for
+the null space.
+
+00:20:01.090 --> 00:20:03.820 align:middle line:90%
+This is what elimination is--
+
+00:20:03.820 --> 00:20:06.740 align:middle line:90%
+tells us how to do.
+
+00:20:06.740 --> 00:20:09.640 align:middle line:84%
+It's a step to
+simplify the equations
+
+00:20:09.640 --> 00:20:13.900 align:middle line:84%
+from that messy-looking
+two equations
+
+00:20:13.900 --> 00:20:19.600 align:middle line:84%
+to this simple pair of
+equations where the 1 and the 1
+
+00:20:19.600 --> 00:20:24.290 align:middle line:84%
+are in columns 1 and
+2 and nice numbers.
+
+00:20:24.290 --> 00:20:27.010 align:middle line:84%
+And the point is
+you can solve those
+
+00:20:27.010 --> 00:20:30.760 align:middle line:84%
+without taking a
+linear algebra course.
+
+00:20:30.760 --> 00:20:34.100 align:middle line:90%
+But still, take the course.
+
+00:20:34.100 --> 00:20:37.752 align:middle line:84%
+So I'm looking for
+solutions to that.
+
+00:20:37.752 --> 00:20:44.000 align:middle line:84%
+So I could find a solution if I
+set x3 to be 1 and x4 to be 0.
+
+00:20:44.000 --> 00:20:45.380 align:middle line:90%
+So x4 is 0.
+
+00:20:45.380 --> 00:20:46.430 align:middle line:90%
+That's gone.
+
+00:20:46.430 --> 00:20:47.720 align:middle line:90%
+x3 is 1.
+
+00:20:47.720 --> 00:20:50.570 align:middle line:90%
+So x1 plus 3 equals 0.
+
+00:20:50.570 --> 00:20:53.060 align:middle line:90%
+x2 plus 4 equals 0.
+
+00:20:53.060 --> 00:20:56.510 align:middle line:84%
+So x1 and x2 are
+minus 3 and minus 4.
+
+00:20:56.510 --> 00:20:58.690 align:middle line:90%
+And there's the 1 and the 0.
+
+00:20:58.690 --> 00:21:02.440 align:middle line:84%
+Did you see that we
+produced that solution?
+
+00:21:02.440 --> 00:21:06.230 align:middle line:90%
+Just by eye, it jumps out.
+
+00:21:06.230 --> 00:21:09.110 align:middle line:84%
+And let's see how the
+next one jumps out.
+
+00:21:09.110 --> 00:21:12.680 align:middle line:84%
+So we suppose we
+take those equations.
+
+00:21:12.680 --> 00:21:17.990 align:middle line:84%
+Those are the simple form of
+this horrible, horrible pair.
+
+00:21:17.990 --> 00:21:20.380 align:middle line:90%
+We got it to a very simple form.
+
+00:21:20.380 --> 00:21:23.260 align:middle line:84%
+And now I want to
+know another solution.
+
+00:21:23.260 --> 00:21:25.800 align:middle line:84%
+And another different,
+certainly different, one
+
+00:21:25.800 --> 00:21:28.000 align:middle line:90%
+will be to set x3 equal to 0.
+
+00:21:28.000 --> 00:21:29.100 align:middle line:90%
+So that's gone.
+
+00:21:29.100 --> 00:21:31.090 align:middle line:90%
+x4 equal to 1--
+
+00:21:31.090 --> 00:21:32.770 align:middle line:90%
+so that's 5 and 6.
+
+00:21:32.770 --> 00:21:38.220 align:middle line:84%
+And then I need x1 to be
+minus 5 and x2 to be minus 6
+
+00:21:38.220 --> 00:21:40.380 align:middle line:90%
+to cancel the 5 and 6.
+
+00:21:40.380 --> 00:21:45.370 align:middle line:84%
+Golden-- solution simple,
+solution complete.
+
+00:21:45.370 --> 00:21:50.610 align:middle line:84%
+So I've got two solutions to
+Ax equals 0 and the null space
+
+00:21:50.610 --> 00:21:52.630 align:middle line:90%
+as the right dimension 2.
+
+00:21:52.630 --> 00:21:55.690 align:middle line:84%
+And I've found a
+basis for that space.
+
+00:21:55.690 --> 00:21:58.500 align:middle line:84%
+And all other solutions
+are combinations
+
+00:21:58.500 --> 00:22:00.790 align:middle line:90%
+of these simple solutions.
+
+00:22:00.790 --> 00:22:03.870 align:middle line:84%
+The simple solutions
+have zeros and ones
+
+00:22:03.870 --> 00:22:06.493 align:middle line:90%
+in the dependent columns.
+
+00:22:06.493 --> 00:22:09.720 align:middle line:90%
+
+
+00:22:09.720 --> 00:22:14.880 align:middle line:84%
+I hope you can just see
+that after elimination, when
+
+00:22:14.880 --> 00:22:17.160 align:middle line:84%
+we get to a simple
+form like that,
+
+00:22:17.160 --> 00:22:20.040 align:middle line:90%
+it becomes a picnic to solve it.
+
+00:22:20.040 --> 00:22:22.440 align:middle line:90%
+The equations are easily solved.
+
+00:22:22.440 --> 00:22:26.720 align:middle line:84%
+Just let x3 equal 1 and x4
+equal 0, and you get an answer.
+
+00:22:26.720 --> 00:22:31.772 align:middle line:84%
+Let x3 equals 0 and x4 equal
+1, and you get another answer.
+
+00:22:31.772 --> 00:22:35.600 align:middle line:84%
+So that's the point
+of elimination.
+
+00:22:35.600 --> 00:22:37.460 align:middle line:90%
+It's good to make the--
+
+00:22:37.460 --> 00:22:40.010 align:middle line:84%
+what the point of
+learning this process
+
+00:22:40.010 --> 00:22:43.010 align:middle line:90%
+or coding up this process.
+
+00:22:43.010 --> 00:22:51.200 align:middle line:84%
+I have to admit that it's not
+the most super efficient way
+
+00:22:51.200 --> 00:22:57.170 align:middle line:84%
+to find the solution because
+it involves subtraction
+
+00:22:57.170 --> 00:23:03.440 align:middle line:84%
+of rows from rows above
+and as well as subtraction
+
+00:23:03.440 --> 00:23:05.130 align:middle line:90%
+from rows below.
+
+00:23:05.130 --> 00:23:09.410 align:middle line:90%
+So it could be speeded up.
+
+00:23:09.410 --> 00:23:15.170 align:middle line:84%
+And it usually is for
+square invertible matrices.
+
+00:23:15.170 --> 00:23:16.830 align:middle line:90%
+Let me ask you this question.
+
+00:23:16.830 --> 00:23:21.590 align:middle line:84%
+If I had a square four-by-four
+invertible matrix, what would--
+
+00:23:21.590 --> 00:23:26.870 align:middle line:84%
+over here, what would
+be the reduced form
+
+00:23:26.870 --> 00:23:29.060 align:middle line:90%
+after I do elimination?
+
+00:23:29.060 --> 00:23:35.350 align:middle line:84%
+Well, it would just be
+identity, the identity matrix.
+
+00:23:35.350 --> 00:23:39.030 align:middle line:84%
+If I had a four-by-four-- if
+I have an invertible matrix,
+
+00:23:39.030 --> 00:23:42.090 align:middle line:84%
+elimination produces
+the identity matrix.
+
+00:23:42.090 --> 00:23:46.200 align:middle line:84%
+So it really goes all the way
+to simplifying the matrix.
+
+00:23:46.200 --> 00:23:49.430 align:middle line:90%
+And you pay a little price if--
+
+00:23:49.430 --> 00:23:52.640 align:middle line:84%
+to get all the way to
+the identity matrix.
+
+00:23:52.640 --> 00:23:59.580 align:middle line:84%
+But to see the theory,
+it's a right thing to do.
+
+00:23:59.580 --> 00:24:01.920 align:middle line:90%
+We wouldn't actually do it.
+
+00:24:01.920 --> 00:24:05.330 align:middle line:84%
+We would stop at a
+triangular matrix
+
+00:24:05.330 --> 00:24:08.100 align:middle line:84%
+and start solving
+from that point
+
+00:24:08.100 --> 00:24:12.980 align:middle line:84%
+if we had to pay for
+the computer time.
+
+00:24:12.980 --> 00:24:18.040 align:middle line:84%
+And now here, I've written
+in with matrix notation what
+
+00:24:18.040 --> 00:24:20.000 align:middle line:90%
+that last slide showed you.
+
+00:24:20.000 --> 00:24:22.270 align:middle line:84%
+And again, what that
+last slide showed
+
+00:24:22.270 --> 00:24:26.440 align:middle line:84%
+you is that once you have it--
+have completed elimination,
+
+00:24:26.440 --> 00:24:29.355 align:middle line:84%
+it's a cinch to
+solve Ax equals 0.
+
+00:24:29.355 --> 00:24:32.350 align:middle line:90%
+
+
+00:24:32.350 --> 00:24:35.090 align:middle line:84%
+Elimination puts
+A into that form.
+
+00:24:35.090 --> 00:24:39.320 align:middle line:84%
+And then the solutions
+x are in this form.
+
+00:24:39.320 --> 00:24:43.540 align:middle line:84%
+And if I multiply
+that by that, I get 0.
+
+00:24:43.540 --> 00:24:47.650 align:middle line:84%
+So the columns of x
+solve Ax equals 0.
+
+00:24:47.650 --> 00:24:51.190 align:middle line:90%
+I have found the null space.
+
+00:24:51.190 --> 00:24:53.420 align:middle line:90%
+I've computed the null space.
+
+00:24:53.420 --> 00:25:00.190 align:middle line:84%
+And what I wanted to do was
+to show that elimination
+
+00:25:00.190 --> 00:25:02.900 align:middle line:90%
+does its job, makes it simple.
+
+00:25:02.900 --> 00:25:05.210 align:middle line:84%
+It makes the null
+space jump out.
+
+00:25:05.210 --> 00:25:09.290 align:middle line:84%
+You just need the F that
+comes from elimination,
+
+00:25:09.290 --> 00:25:13.370 align:middle line:84%
+the possible permutations,
+and you've got the answer.
+
+00:25:13.370 --> 00:25:18.950 align:middle line:84%
+You've got the x's
+that solve Ax equals 0.
+
+00:25:18.950 --> 00:25:25.210 align:middle line:84%
+Again, it's not the
+code that's used
+
+00:25:25.210 --> 00:25:29.920 align:middle line:84%
+all the time in computing
+problems in physics
+
+00:25:29.920 --> 00:25:31.130 align:middle line:90%
+or engineering.
+
+00:25:31.130 --> 00:25:34.390 align:middle line:90%
+But it's-- for math, it--
+
+00:25:34.390 --> 00:25:38.980 align:middle line:84%
+elimination-- completed
+elimination, as we've done,
+
+00:25:38.980 --> 00:25:39.700 align:middle line:90%
+really--
+
+00:25:39.700 --> 00:25:44.634 align:middle line:84%
+gets you to the point where
+you can read off the answer.
+
+00:25:44.634 --> 00:25:46.780 align:middle line:84%
+So that's the point,
+really-- is to see
+
+00:25:46.780 --> 00:25:48.765 align:middle line:90%
+how far elimination gets you.
+
+00:25:48.765 --> 00:25:51.580 align:middle line:90%
+
+
+00:25:51.580 --> 00:25:55.540 align:middle line:84%
+So here's a comment that
+I have just been making.
+
+00:25:55.540 --> 00:26:01.000 align:middle line:84%
+The method that we push all the
+way to get the identity matrix
+
+00:26:01.000 --> 00:26:05.770 align:middle line:90%
+is not as efficient as Gauss--
+
+00:26:05.770 --> 00:26:10.740 align:middle line:84%
+Gauss, the greatest
+mathematician of all time.
+
+00:26:10.740 --> 00:26:16.080 align:middle line:84%
+He knew enough to stop when the
+matrix was triangular instead
+
+00:26:16.080 --> 00:26:21.660 align:middle line:84%
+of getting to a matrix that's--
+could well be diagonal.
+
+00:26:21.660 --> 00:26:26.140 align:middle line:84%
+He doesn't do the
+subtractions from upper rows.
+
+00:26:26.140 --> 00:26:27.390 align:middle line:90%
+He just goes from--
+
+00:26:27.390 --> 00:26:30.910 align:middle line:84%
+subtracts multiples of
+a row from lower rows.
+
+00:26:30.910 --> 00:26:33.790 align:middle line:84%
+And that makes the
+matrix triangular.
+
+00:26:33.790 --> 00:26:36.280 align:middle line:90%
+And then solving is easy.
+
+00:26:36.280 --> 00:26:42.990 align:middle line:84%
+So-- just want you to--
+and that's the steps
+
+00:26:42.990 --> 00:26:45.990 align:middle line:84%
+that you-- really,
+everybody learns
+
+00:26:45.990 --> 00:26:49.980 align:middle line:84%
+in linear algebra,
+elimination from the matrix,
+
+00:26:49.980 --> 00:26:53.890 align:middle line:84%
+from a square matrix
+to a triangular one.
+
+00:26:53.890 --> 00:26:56.225 align:middle line:90%
+And then solution is a cinch.
+
+00:26:56.225 --> 00:26:59.320 align:middle line:90%
+
+
+00:26:59.320 --> 00:27:00.900 align:middle line:90%
+I'm near the end.
+
+00:27:00.900 --> 00:27:06.990 align:middle line:84%
+I just want to express what
+I did in matrix notation.
+
+00:27:06.990 --> 00:27:14.300 align:middle line:84%
+Actually, that's the fundamental
+idea of this lecture that I'm--
+
+00:27:14.300 --> 00:27:18.050 align:middle line:90%
+extra lecture on elimination--
+
+00:27:18.050 --> 00:27:23.640 align:middle line:84%
+is to see what's happening
+in matrix language.
+
+00:27:23.640 --> 00:27:27.620 align:middle line:84%
+We know if you take
+the course and you
+
+00:27:27.620 --> 00:27:30.270 align:middle line:84%
+grind through a few
+examples of elimination,
+
+00:27:30.270 --> 00:27:32.930 align:middle line:90%
+then you know the steps.
+
+00:27:32.930 --> 00:27:37.440 align:middle line:84%
+This lecture is about sit back,
+don't panic with each step.
+
+00:27:37.440 --> 00:27:39.480 align:middle line:90%
+But what's the big picture?
+
+00:27:39.480 --> 00:27:44.670 align:middle line:84%
+And the big picture is that you
+started with a matrix like this.
+
+00:27:44.670 --> 00:27:50.690 align:middle line:84%
+So you see it's a
+matrix with submatrices.
+
+00:27:50.690 --> 00:27:56.045 align:middle line:84%
+The rank-- this
+matrix W here is the--
+
+00:27:56.045 --> 00:27:57.440 align:middle line:90%
+is square.
+
+00:27:57.440 --> 00:27:58.645 align:middle line:90%
+And it's full.
+
+00:27:58.645 --> 00:28:02.340 align:middle line:90%
+
+
+00:28:02.340 --> 00:28:05.820 align:middle line:84%
+If the whole matrix A
+has r independent columns
+
+00:28:05.820 --> 00:28:12.690 align:middle line:84%
+and r independent rows, then we
+move them into this position, W.
+
+00:28:12.690 --> 00:28:17.820 align:middle line:84%
+So I want to start
+elimination again.
+
+00:28:17.820 --> 00:28:21.300 align:middle line:84%
+You'll see I'll get
+it in one quick line.
+
+00:28:21.300 --> 00:28:23.100 align:middle line:90%
+I want to start--
+
+00:28:23.100 --> 00:28:24.850 align:middle line:90%
+think about elimination.
+
+00:28:24.850 --> 00:28:27.510 align:middle line:84%
+But let me suppose
+that I'm starting
+
+00:28:27.510 --> 00:28:33.420 align:middle line:84%
+with a matrix like my
+example that has a square
+
+00:28:33.420 --> 00:28:35.710 align:middle line:90%
+invertible matrix there.
+
+00:28:35.710 --> 00:28:39.060 align:middle line:90%
+And what does elimination do?
+
+00:28:39.060 --> 00:28:42.780 align:middle line:84%
+What does a-- well, we know
+that this is the result.
+
+00:28:42.780 --> 00:28:44.680 align:middle line:90%
+So this is what goes in.
+
+00:28:44.680 --> 00:28:49.240 align:middle line:84%
+And this is what goes out,
+just two-by-two block matrices.
+
+00:28:49.240 --> 00:28:51.720 align:middle line:84%
+I call them a block
+matrix because these
+
+00:28:51.720 --> 00:28:55.000 align:middle line:84%
+are blocks of numbers,
+not just single numbers.
+
+00:28:55.000 --> 00:28:58.050 align:middle line:84%
+Of course, to
+understand the picture--
+
+00:28:58.050 --> 00:29:00.400 align:middle line:84%
+quite good to take
+just single numbers.
+
+00:29:00.400 --> 00:29:06.190 align:middle line:84%
+We might have the numbers 3,
+7, 6, 11, something like that.
+
+00:29:06.190 --> 00:29:08.960 align:middle line:90%
+And what does it reduce to?
+
+00:29:08.960 --> 00:29:13.270 align:middle line:90%
+And the point is elimination.
+
+00:29:13.270 --> 00:29:16.930 align:middle line:90%
+We get the identity matrix.
+
+00:29:16.930 --> 00:29:21.220 align:middle line:90%
+W goes to the identity matrix.
+
+00:29:21.220 --> 00:29:23.620 align:middle line:84%
+So elimination is
+really inverting--
+
+00:29:23.620 --> 00:29:28.610 align:middle line:84%
+finding the inverse of W. That's
+what elimination is doing.
+
+00:29:28.610 --> 00:29:30.940 align:middle line:84%
+And that was my
+goal, to find out
+
+00:29:30.940 --> 00:29:35.230 align:middle line:84%
+what the heck is elimination
+doing as I take all these steps.
+
+00:29:35.230 --> 00:29:37.120 align:middle line:84%
+What it's doing
+is it's finding--
+
+00:29:37.120 --> 00:29:40.360 align:middle line:84%
+it's inverting that
+matrix W. But of course,
+
+00:29:40.360 --> 00:29:42.053 align:middle line:90%
+it's operating on whole rows.
+
+00:29:42.053 --> 00:29:46.600 align:middle line:90%
+
+
+00:29:46.600 --> 00:29:49.650 align:middle line:84%
+The subtractions from
+down here leave zeros.
+
+00:29:49.650 --> 00:29:52.210 align:middle line:90%
+
+
+00:29:52.210 --> 00:29:56.740 align:middle line:84%
+And the steps up
+here multiply the W
+
+00:29:56.740 --> 00:29:59.210 align:middle line:84%
+by its inverse to
+leave the identity.
+
+00:29:59.210 --> 00:30:01.240 align:middle line:90%
+This is what we recognize.
+
+00:30:01.240 --> 00:30:04.870 align:middle line:84%
+That's the r matrix
+after elimination.
+
+00:30:04.870 --> 00:30:07.674 align:middle line:90%
+
+
+00:30:07.674 --> 00:30:12.220 align:middle line:84%
+If there are dependent rows,
+they turn into zero rows.
+
+00:30:12.220 --> 00:30:15.930 align:middle line:84%
+The independent
+columns turn into--
+
+00:30:15.930 --> 00:30:18.820 align:middle line:84%
+start with the identity
+after elimination.
+
+00:30:18.820 --> 00:30:20.230 align:middle line:90%
+That's the whole point.
+
+00:30:20.230 --> 00:30:24.690 align:middle line:84%
+That's the point of elimination,
+to get from a general matrix
+
+00:30:24.690 --> 00:30:27.460 align:middle line:90%
+to that kind of a matrix.
+
+00:30:27.460 --> 00:30:28.830 align:middle line:90%
+And that's what it does.
+
+00:30:28.830 --> 00:30:35.290 align:middle line:84%
+That's the row-reduced echelon
+form that elimination does.
+
+00:30:35.290 --> 00:30:38.400 align:middle line:84%
+So that's really--
+this is the simplest
+
+00:30:38.400 --> 00:30:40.210 align:middle line:90%
+explanation I could give.
+
+00:30:40.210 --> 00:30:43.080 align:middle line:84%
+Now, you might
+say, wait a minute.
+
+00:30:43.080 --> 00:30:47.010 align:middle line:84%
+This is assuming that W
+up in that left corner
+
+00:30:47.010 --> 00:30:51.310 align:middle line:84%
+is a nice, square,
+invertible, full-rank matrix.
+
+00:30:51.310 --> 00:30:53.530 align:middle line:90%
+Then we go here.
+
+00:30:53.530 --> 00:30:55.180 align:middle line:90%
+Suppose it isn't.
+
+00:30:55.180 --> 00:30:59.400 align:middle line:84%
+Suppose I have a 0 up in the
+top left corner or something
+
+00:30:59.400 --> 00:31:00.280 align:middle line:90%
+like that.
+
+00:31:00.280 --> 00:31:02.650 align:middle line:90%
+Then what do I do?
+
+00:31:02.650 --> 00:31:07.350 align:middle line:84%
+Well, I do some row
+exchanges to get--
+
+00:31:07.350 --> 00:31:12.840 align:middle line:84%
+and maybe some column
+exchanges to get
+
+00:31:12.840 --> 00:31:18.450 align:middle line:84%
+to this W, to get to
+this invertible block--
+
+00:31:18.450 --> 00:31:23.130 align:middle line:84%
+pivot, you could call
+it, which turns into I.
+
+00:31:23.130 --> 00:31:26.880 align:middle line:84%
+So I have to-- so
+the next slide will
+
+00:31:26.880 --> 00:31:30.430 align:middle line:90%
+show you the possible steps.
+
+00:31:30.430 --> 00:31:33.400 align:middle line:84%
+I may have to use
+some permutation,
+
+00:31:33.400 --> 00:31:35.230 align:middle line:90%
+some reordering of the rows.
+
+00:31:35.230 --> 00:31:37.060 align:middle line:90%
+You got to be up for those.
+
+00:31:37.060 --> 00:31:40.320 align:middle line:84%
+It can have a reordering
+of the columns.
+
+00:31:40.320 --> 00:31:43.780 align:middle line:90%
+And that will get it into the--
+
+00:31:43.780 --> 00:31:45.220 align:middle line:90%
+into what we want.
+
+00:31:45.220 --> 00:31:47.200 align:middle line:90%
+That gets it into what we want.
+
+00:31:47.200 --> 00:31:52.510 align:middle line:84%
+And then elimination gets
+us where we really want.
+
+00:31:52.510 --> 00:31:54.660 align:middle line:90%
+So this is a--
+
+00:31:54.660 --> 00:31:56.930 align:middle line:90%
+this is-- we're at the end now.
+
+00:31:56.930 --> 00:32:01.070 align:middle line:84%
+This is the picture
+of elimination where--
+
+00:32:01.070 --> 00:32:05.390 align:middle line:84%
+written in its
+simplest matrix form.
+
+00:32:05.390 --> 00:32:07.800 align:middle line:90%
+I do permutations of rows.
+
+00:32:07.800 --> 00:32:10.100 align:middle line:84%
+I reorder the rows
+and the columns
+
+00:32:10.100 --> 00:32:14.760 align:middle line:84%
+to get the first columns and the
+first rows to be independent.
+
+00:32:14.760 --> 00:32:18.590 align:middle line:84%
+And that means that they
+have an r-by-r matrix
+
+00:32:18.590 --> 00:32:23.490 align:middle line:84%
+W that's invertible, then H
+and J or whatever they are.
+
+00:32:23.490 --> 00:32:28.130 align:middle line:84%
+But then the next
+step of elimination--
+
+00:32:28.130 --> 00:32:31.970 align:middle line:84%
+the two jobs of elimination are
+get things in the right order
+
+00:32:31.970 --> 00:32:34.560 align:middle line:90%
+and get zeros, produce zeros.
+
+00:32:34.560 --> 00:32:37.730 align:middle line:84%
+So here, I'm supposing that
+I get them in the right order
+
+00:32:37.730 --> 00:32:38.550 align:middle line:90%
+there.
+
+00:32:38.550 --> 00:32:41.250 align:middle line:84%
+And then I produce
+the zeros there.
+
+00:32:41.250 --> 00:32:46.380 align:middle line:84%
+And I'll also produce a bunch of
+zeros in that identity matrix.
+
+00:32:46.380 --> 00:32:51.900 align:middle line:84%
+And this is the F. This is our
+friend, F, which we're giving--
+
+00:32:51.900 --> 00:32:57.380 align:middle line:84%
+we're shining a light in this
+lecture on this matrix F that
+
+00:32:57.380 --> 00:33:00.720 align:middle line:84%
+got really ignored
+for 1,000 years.
+
+00:33:00.720 --> 00:33:02.220 align:middle line:90%
+So there you go.
+
+00:33:02.220 --> 00:33:04.880 align:middle line:90%
+I'm not sure if we're through.
+
+00:33:04.880 --> 00:33:06.030 align:middle line:90%
+I feel I'm through.
+
+00:33:06.030 --> 00:33:08.820 align:middle line:90%
+I've-- see it says 14 of 16.
+
+00:33:08.820 --> 00:33:14.210 align:middle line:84%
+So there must be some brilliant
+ideas on the last things.
+
+00:33:14.210 --> 00:33:18.710 align:middle line:84%
+So interesting point-- a
+question is, where is that W,
+
+00:33:18.710 --> 00:33:20.390 align:middle line:90%
+that matrix of--
+
+00:33:20.390 --> 00:33:23.090 align:middle line:90%
+
+
+00:33:23.090 --> 00:33:26.210 align:middle line:84%
+that invertible
+r-by-r matrix that
+
+00:33:26.210 --> 00:33:29.970 align:middle line:84%
+is the basis for elimination,
+that W up in the corner?
+
+00:33:29.970 --> 00:33:35.060 align:middle line:84%
+And the theorem is that if
+I find r independent rows,
+
+00:33:35.060 --> 00:33:38.120 align:middle line:84%
+which there are
+in the row space,
+
+00:33:38.120 --> 00:33:42.030 align:middle line:84%
+if I find r
+independent columns--
+
+00:33:42.030 --> 00:33:45.380 align:middle line:84%
+so suppose the
+rows are in a row--
+
+00:33:45.380 --> 00:33:50.390 align:middle line:84%
+in a matrix B with r rows,
+the columns are in a matrix C,
+
+00:33:50.390 --> 00:33:56.900 align:middle line:84%
+as before, with r independent
+columns, then where B meets C--
+
+00:33:56.900 --> 00:33:58.700 align:middle line:90%
+can you see this on my--
+
+00:33:58.700 --> 00:34:02.480 align:middle line:84%
+so B is coming along
+as independent rows.
+
+00:34:02.480 --> 00:34:04.940 align:middle line:90%
+C is r independent columns.
+
+00:34:04.940 --> 00:34:10.060 align:middle line:84%
+And where they meet, I
+claim, is an r-by-r matrix
+
+00:34:10.060 --> 00:34:12.170 align:middle line:90%
+that's invertible.
+
+00:34:12.170 --> 00:34:15.110 align:middle line:84%
+It has independent rows
+and independent columns.
+
+00:34:15.110 --> 00:34:22.460 align:middle line:84%
+So for me, this was the real
+math principle that wasn't--
+
+00:34:22.460 --> 00:34:28.040 align:middle line:84%
+so I wasn't so sure
+about, but it works.
+
+00:34:28.040 --> 00:34:33.610 align:middle line:84%
+Just to tell you that the
+paper is in a journal called
+
+00:34:33.610 --> 00:34:37.460 align:middle line:84%
+Mathematics Magazine--
+it's almost published
+
+00:34:37.460 --> 00:34:40.520 align:middle line:90%
+as I make this recording.
+
+00:34:40.520 --> 00:34:43.429 align:middle line:84%
+It's the Math
+Association of America.
+
+00:34:43.429 --> 00:34:46.330 align:middle line:84%
+And then there's
+also a website that
+
+00:34:46.330 --> 00:34:52.210 align:middle line:84%
+has a lot of math papers put
+in there before publication.
+
+00:34:52.210 --> 00:34:57.010 align:middle line:84%
+And they have some crazy-long
+number to identify them.
+
+00:34:57.010 --> 00:35:06.010 align:middle line:84%
+But this is the linear algebra
+textbook that uses this lecture.
+
+00:35:06.010 --> 00:35:09.640 align:middle line:84%
+Actually, this lecture
+is not in the textbook.
+
+00:35:09.640 --> 00:35:14.970 align:middle line:90%
+It's separate because the--
+
+00:35:14.970 --> 00:35:17.280 align:middle line:84%
+I didn't want to
+fill the textbook
+
+00:35:17.280 --> 00:35:23.670 align:middle line:84%
+by this complicated thing
+where the idea is simple,
+
+00:35:23.670 --> 00:35:28.900 align:middle line:84%
+where you simplify your
+matrix A by elimination.
+
+00:35:28.900 --> 00:35:34.080 align:middle line:84%
+And then you can read off
+all four subspaces and--
+
+00:35:34.080 --> 00:35:36.520 align:middle line:90%
+all four fundamental subspaces.
+
+00:35:36.520 --> 00:35:41.970 align:middle line:84%
+And the idea is to say,
+what is elimination actually
+
+00:35:41.970 --> 00:35:45.480 align:middle line:84%
+doing to put in a little
+more of the details, which
+
+00:35:45.480 --> 00:35:49.530 align:middle line:84%
+are in this talk, but
+not appropriate for--
+
+00:35:49.530 --> 00:35:52.810 align:middle line:84%
+to-- necessarily to
+go into the textbook?
+
+00:35:52.810 --> 00:35:54.755 align:middle line:90%
+So there it is.
+
+00:35:54.755 --> 00:35:57.690 align:middle line:90%
+
+
+00:35:57.690 --> 00:36:03.720 align:middle line:84%
+The paper that takes these
+steps is in a journal
+
+00:36:03.720 --> 00:36:07.740 align:middle line:90%
+that many libraries will take.
+
+00:36:07.740 --> 00:36:13.408 align:middle line:84%
+Well, thanks for your patience
+with this unusual step.
+
+00:36:13.408 --> 00:36:14.950 align:middle line:84%
+I didn't know it
+was going to happen.
+
+00:36:14.950 --> 00:36:19.980 align:middle line:84%
+But it just-- I was never
+happy with elimination
+
+00:36:19.980 --> 00:36:23.290 align:middle line:84%
+without having a
+matrix description.
+
+00:36:23.290 --> 00:36:29.920 align:middle line:84%
+What happens with the matrix
+pieces of my overall matrix A?
+
+00:36:29.920 --> 00:36:32.350 align:middle line:84%
+And that's what this
+lecture was about.
+
+00:36:32.350 --> 00:36:34.980 align:middle line:90%
+So thanks for joining.
+
+00:36:34.980 --> 00:36:38.500 align:middle line:84%
+And best wishes
+in linear algebra.
+
+00:36:38.500 --> 00:36:40.450 align:middle line:90%
+It's a beautiful subject.
+
+00:36:40.450 --> 00:36:42.000 align:middle line:90%
+Thanks.
+
+00:36:42.000 --> 00:36:48.000 align:middle line:90%

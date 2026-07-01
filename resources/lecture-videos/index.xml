@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Lecture Videos on MIT OpenCourseWare</title>
+    <link>/resources/lecture-videos/</link>
+    <description>Recent content in Lecture Videos on MIT OpenCourseWare</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="/resources/lecture-videos/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Elimination and Factorization A = CR</title>
+      <link>/resources/res-18010-strang-part-2-version-3_mp4/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/res-18010-strang-part-2-version-3_mp4/data.json</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Description&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;If a matrix &lt;em&gt;A&lt;/em&gt; has rank &lt;em&gt;r&lt;/em&gt;, then its row echelon form (after elimination) contains the identity matrix in its first &lt;em&gt;r&lt;/em&gt; independent columns. How do we interpret the matrix &lt;em&gt;F&lt;/em&gt; that appears in the remaining &lt;em&gt;n&lt;/em&gt; − &lt;em&gt;r&lt;/em&gt; columns of that echelon form? &lt;em&gt;F&lt;/em&gt; multiplies those first &lt;em&gt;r&lt;/em&gt; independent columns of &lt;em&gt;A&lt;/em&gt; to give its &lt;em&gt;n&lt;/em&gt; − &lt;em&gt;r&lt;/em&gt; dependent columns. Then &lt;em&gt;F&lt;/em&gt; reveals bases for the row space and the nullspace of the original matrix &lt;em&gt;A&lt;/em&gt;. And &lt;em&gt;F&lt;/em&gt; is the key to the column-row factorization &lt;em&gt;A = CR.&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Five Factorizations of a Matrix</title>
+      <link>/resources/five-factorizations-version-4_mp4/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/five-factorizations-version-4_mp4/data.json</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Intro: A New Way to Start Linear Algebra</title>
+      <link>/resources/a-new-way-to-start-linear-algebra/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/a-new-way-to-start-linear-algebra/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Professor Strang describes independent vectors and the column space of a matrix as a good starting point for learning linear algebra. His outline develops the five shorthand descriptions of key chapters of linear algebra.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slide 2&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 1: The Column Space of a Matrix</title>
+      <link>/resources/the-column-space-of-a-matrix/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/the-column-space-of-a-matrix/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Professor Strang explains why he now starts linear algebra classes by explaining column spaces and A = CR before A = LU. This captures the key idea of a basis for a vector space.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slides 1 through 9&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 2: The Big Picture of Linear Algebra</title>
+      <link>/resources/the-big-picture-of-linear-algebra/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/the-big-picture-of-linear-algebra/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Multiplication by A transforms the row space to the column space. Professor Strang then reveals the Big Picture of Linear Algebra where all four fundamental subspaces interact.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slides 10 through 14&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 3: Orthogonal Vectors</title>
+      <link>/resources/orthogonal-vectors/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/orthogonal-vectors/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Professor Strang describes in detail orthogonal vectors and matrices and subspaces. He explains Gram-Schmidt orthogonalization, as well as the Least Squares method for line fitting and non-square matrices.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slides 15 through 19&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 4: Eigenvalues and Eigenvectors</title>
+      <link>/resources/eigenvalues-and-eigenvectors/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/eigenvalues-and-eigenvectors/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Eigenvalues and eigenvectors are a way to look deeper into the matrix. They have applications across all engineering and science disciplines including graphs and networks.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slides 20 through 23&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 5: Singular Values and Singular Vectors</title>
+      <link>/resources/singular-values-and-singular-vectors/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/singular-values-and-singular-vectors/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;Data matrices in machine learning are not square, so they require a step beyond eigenvalues: The Singular Value Decomposition (SVD) expresses every matrix by its singular values and vectors.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; Slides 25 through 30&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Instructor:&lt;/strong&gt; Gilbert Strang&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Part 6: Finding the Nullspace: Solving Ax = 0 by Elimination</title>
+      <link>/resources/finding-the-nullspace/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/finding-the-nullspace/data.json</guid>
+      <description>&lt;h2 id=&#34;description&#34;&gt;Description&lt;/h2&gt;&#xA;&lt;p&gt;This new video computes the nullspace of any matrix &lt;em&gt;A&lt;/em&gt;. The equation &lt;em&gt;Ax&lt;/em&gt; = 0 is reduced to row echelon form &lt;em&gt;Rx&lt;/em&gt; = 0. Then all solution vectors are combinations of &amp;ldquo;special solutions&amp;rdquo;. We understand the pieces of &lt;em&gt;R&lt;/em&gt; from the factorization &lt;em&gt;A&lt;/em&gt; = &lt;em&gt;CR&lt;/em&gt;.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Slides Used in this Video:&lt;/strong&gt; &lt;a href=&#34;../../resources/mitres_18_010s21_la_part6/index.html&#34;&gt;Part 6: Finding the Nullspace: Solving &lt;em&gt;Ax&lt;/em&gt; = 0 by Elimination (PDF)&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;See also &lt;a href=&#34;../../1806videoslec7/index.html&#34;&gt;Lecture 7 from &lt;em&gt;18.06 Linear Algebra&lt;/em&gt;&lt;/a&gt; for more on this topic.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Four Fundamental Subspaces and Least Squares</title>
+      <link>/resources/res-18010-strang-part-1-version-2_mp4/data.json</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/resources/res-18010-strang-part-1-version-2_mp4/data.json</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Description&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;The four subspaces are the column spaces and the nullspaces of &lt;em&gt;A&lt;/em&gt; and &lt;em&gt;A&lt;/em&gt;^T: two perpendicular subspaces in *m-*dimensional space and two more in &lt;em&gt;n&lt;/em&gt;-dimensional space. &lt;em&gt;A&lt;/em&gt; is invertible when &lt;em&gt;m&lt;/em&gt; = &lt;em&gt;n&lt;/em&gt; and both nullspaces contain only the zero vector.&lt;/p&gt;&#xA;&lt;p&gt;When &lt;em&gt;A&lt;/em&gt; is NOT invertible, we look for the vector &lt;em&gt;x&lt;/em&gt; in the row space that makes || &lt;em&gt;Ax&lt;/em&gt; - &lt;em&gt;b&lt;/em&gt; || AS SMALL AS POSSIBLE in the column space. &lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
